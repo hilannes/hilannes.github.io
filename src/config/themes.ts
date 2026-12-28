@@ -148,28 +148,28 @@ export const THEME_PRESETS: ThemePreset[] = [
 	},
 	{
 		id: 'bamboo-ink',
-		name: '墨竹',
-		subtitle: '竹影入雾，白花映金，青白宣纸衬墨色',
-		tag: '青竹 · 描金',
-		backgroundColors: ['#E7EFE8', '#C3D1C4', '#FFFDF2'],
+		name: '朱竹',
+		subtitle: '朱砂画竹，白花映金，暖白宣纸衬墨色',
+		tag: '朱砂 · 描金',
+		backgroundColors: ['#f0eae6', '#d3c3c1', '#fefbf3'],
 		tokens: {
-			colorBrand: '#285D49',
-			colorBrandSecondary: '#6F9E86',
-			colorPrimary: '#1E2722',
-			colorSecondary: '#536359',
-			colorBg: '#E7EFE8',
-			colorBorder: 'rgba(30, 39, 34, 0.2)',
-			colorCard: 'rgba(250, 251, 244, 0.9)',
-			colorArticle: 'rgba(251, 251, 246, 0.96)'
+			colorBrand: '#9b2c25',
+			colorBrandSecondary: '#aa6f6b',
+			colorPrimary: '#362322',
+			colorSecondary: '#6f5453',
+			colorBg: '#f0eae6',
+			colorBorder: 'rgba(54, 35, 34, 0.2)',
+			colorCard: 'rgba(251, 247, 244, 0.9)',
+			colorArticle: 'rgba(251, 249, 246, 0.96)'
 		},
 		preview: {
-			bg: '#E7EFE8',
-			card: 'rgba(253, 251, 240, 0.88)',
-			border: 'rgba(30, 39, 34, 0.24)',
-			text: '#1E2722',
-			muted: '#536359',
-			accent: '#285D49',
-			accent2: '#6F9E86',
+			bg: '#f0eae6',
+			card: 'rgba(253, 250, 240, 0.88)',
+			border: 'rgba(54, 35, 34, 0.24)',
+			text: '#362322',
+			muted: '#6f5453',
+			accent: '#9b2c25',
+			accent2: '#aa6f6b',
 			style: 'bamboo'
 		}
 	}

@@ -1,16 +1,16 @@
 /* The home grid and the shared navigation and music cards live under the same main. */
 html[data-theme='bamboo-ink'] main:has(> .home-cards) {
 	--paper-grain: url('/images/xuan-grain.svg');
-	--ink-rule: linear-gradient(90deg, #b99752, #dfcc92 12%, #668d7744 35%, transparent);
+	--ink-rule: linear-gradient(90deg, #b99752, #dfcc92 12%, #9d656144 35%, transparent);
 	--book-face: Georgia, 'Songti SC', 'Noto Serif CJK SC', SimSun, serif;
 
 	.card:not(.heartbeat-container) {
-		--paper: linear-gradient(135deg, #fffef9d9, #f2f8efab);
-		border-color: #516f5a21;
+		--paper: linear-gradient(135deg, #fefdfad9, #f9f2eeab);
+		border-color: #84534f21;
 		background: var(--paper-grain), var(--paper);
 		box-shadow:
 			inset 0 1px #ffffffb0,
-			0 4px 14px -7px #2948351c !important;
+			0 4px 14px -7px #702d291c !important;
 		transition:
 			border-color 0.24s,
 			box-shadow 0.24s;
@@ -23,7 +23,7 @@ html[data-theme='bamboo-ink'] main:has(> .home-cards) {
 	.card.home-art {
 		padding: 0;
 		overflow: hidden;
-		border-color: #385a461a;
+		border-color: #7d3b361a;
 		& .art-card-img {
 			display: block;
 			object-position: 38% center;
@@ -93,23 +93,23 @@ html[data-theme='bamboo-ink'] main:has(> .home-cards) {
 		}
 	}
 	.card.home-filing {
-		background: radial-gradient(ellipse, #f7fbf4ed, #f7fbf4a3 48%, transparent 74%);
+		background: radial-gradient(ellipse, #fcf6f3ed, #fcf6f3a3 48%, transparent 74%);
 		border-color: transparent;
 		box-shadow: none !important;
 	}
 	.card.home-clock {
-		--clock-gold: #ffe1a0;
-		--paper: linear-gradient(115deg, #a5cbbbc9, #edf5ebed 62%, #c1ddcebf);
-		border-color: #3c715734;
+		--clock-gold: #f5ddaa;
+		--paper: linear-gradient(115deg, #d0a2a0c9, #f6efeaed 62%, #e1c1bebf);
+		border-color: #a1393434;
 		padding: 0;
 		overflow: hidden;
 		& svg {
-			color: #f4faf0;
-			filter: drop-shadow(0 3px 4px #204f3e29);
+			color: #fbf4ef;
+			filter: drop-shadow(0 3px 4px #85191629);
 		}
 		& .card-rounded {
 			background: none;
-			color: #264e41;
+			color: #7e2421;
 			gap: 12px;
 			border-radius: inherit;
 			transition: background 180ms;
@@ -134,15 +134,15 @@ html[data-theme='bamboo-ink'] main:has(> .home-cards) {
 			display: block;
 			margin-top: 7px;
 			font: 14px/1.4 var(--book-face);
-			color: #526c60;
+			color: #7e5250;
 			letter-spacing: 0.32em;
 			text-indent: 0.32em;
 		}
 	}
 	.home-social :is(a, button) {
-		color: #294f3d;
-		border: 1px solid #3d624824;
-		background: var(--paper-grain), #fcfdf7ad;
+		color: #7e2a26;
+		border: 1px solid #86403a24;
+		background: var(--paper-grain), #fdfaf7ad;
 		border-radius: 8px;
 		box-shadow: none !important;
 	}
@@ -150,7 +150,7 @@ html[data-theme='bamboo-ink'] main:has(> .home-cards) {
 		fill: currentColor;
 	}
 	.nav-hover-pill {
-		background: #42664b14 !important;
+		background: #87453f14 !important;
 		border-color: transparent !important;
 	}
 	@media (prefers-reduced-motion: no-preference) {
@@ -162,10 +162,10 @@ html[data-theme='bamboo-ink'] main:has(> .home-cards) {
 		transform: scaleX(1);
 	}
 	.card.squircle:not(.home-filing, .home-profile):is(:hover, :focus-within) {
-		border-color: #45644f42;
+		border-color: #7f484342;
 		box-shadow:
 			inset 0 1px #ffffff75,
-			0 8px 22px -10px #284a3838 !important;
+			0 8px 22px -10px #762b2738 !important;
 	}
 	@media (max-width: 639px) {
 		.home-cards .card.squircle {

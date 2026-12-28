@@ -89,9 +89,9 @@ function BambooClock({ time, display, seconds }: { time: Date; display: string; 
 			<svg aria-hidden='true' width='94' height='94' viewBox='-50 -50 100 100' strokeLinecap='round'>
 				<defs>
 					<linearGradient id='jade-dial' x2='0.8' y2='1'>
-						<stop stopColor='#649a84' />
-						<stop offset='0.6' stopColor='#407864' />
-						<stop offset='1' stopColor='#305f53' />
+						<stop stopColor='#aa6360' />
+						<stop offset='0.6' stopColor='#a63b38' />
+						<stop offset='1' stopColor='#912b29' />
 					</linearGradient>
 				</defs>
 				<circle r='49' stroke='#f2e1b4' fill='url(#jade-dial)' />

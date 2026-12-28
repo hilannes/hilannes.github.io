@@ -12,7 +12,7 @@
 | 推荐分享 | `src/app/share/list.json`，`level` 填 `deep` 或 `light` |
 | 关于我 | `src/app/about/about.json` |
 
-主题把 `themeId` 改成 `bamboo-ink`、`glass-sky`、`glass-spring`、`lotus-moonlight`、`monochrome-grid` 之一。
+主题把 `themeId` 改成 `bamboo-ink`（现在用的朱红色"朱竹"）、`glass-sky`、`glass-spring`、`lotus-moonlight`、`monochrome-grid` 之一。
 
 ## 本地运行
 

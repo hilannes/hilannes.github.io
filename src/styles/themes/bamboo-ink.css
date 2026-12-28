@@ -2,7 +2,7 @@
 .bamboo-landscape {
 	background:
 		url('/images/xuan-grain.svg'),
-		radial-gradient(ellipse at 46% 36%, #fafbf5 5%, #e7efe8 55%, #bfd6c9);
+		radial-gradient(ellipse at 46% 36%, #fbf8f5 5%, #f0eae6 55%, #d9bebc);
 }
 
 .bamboo-landscape::before,
@@ -47,8 +47,8 @@ html[data-theme='bamboo-ink'] main :is(h1, h2, .article-title) {
 }
 
 html[data-theme='bamboo-ink'] ::selection {
-	background: #c5daca;
-	color: #17352a;
+	background: #ddc6c2;
+	color: #641614;
 }
 
 html[data-theme='bamboo-ink'] .card.bg-article:not(.heartbeat-container) {
@@ -63,24 +63,24 @@ html[data-theme='bamboo-ink'] .article-title::after {
 	margin: 16px auto 0;
 	background:
 		linear-gradient(#a74732 0 0) center / 6px 6px no-repeat,
-		linear-gradient(90deg, transparent, #658473 38%, transparent 38% 62%, #658473 62%, transparent) center / 100% 1px no-repeat;
+		linear-gradient(90deg, transparent, #926462 38%, transparent 38% 62%, #926462 62%, transparent) center / 100% 1px no-repeat;
 }
 
 html[data-theme='bamboo-ink'] .prose blockquote {
 	border-inline-start: 2px solid var(--color-brand);
-	background: rgba(79, 116, 88, 0.06);
+	background: rgba(141, 81, 75, 0.06);
 	padding: 0.5em 1em;
 }
 
 html[data-theme='bamboo-ink'] .card:not(.heartbeat-container) {
 	--bamboo-radius: 14px;
 	border-radius: var(--bamboo-radius) !important;
-	border: 1px solid rgba(31, 40, 35, 0.18);
-	background: linear-gradient(115deg, #fffef84d, transparent 60%, #92ac9014), var(--color-card);
+	border: 1px solid rgba(54, 36, 35, 0.18);
+	background: linear-gradient(115deg, #fefdf94d, transparent 60%, #b0918d14), var(--color-card);
 	backdrop-filter: none;
 	box-shadow:
-		0 5px 18px #273e3010,
-		inset 0 0 0 3px #fffdf64d !important;
+		0 5px 18px #5d2c2910,
+		inset 0 0 0 3px #fefcf74d !important;
 	transition:
 		border-color 0.25s ease,
 		background-color 0.25s ease;
@@ -102,10 +102,10 @@ html[data-theme='bamboo-ink'] .card:not(.heartbeat-container)::before {
 	border-radius: calc(var(--bamboo-radius) - 5px);
 	pointer-events: none;
 	background:
-		linear-gradient(to right, rgba(31, 40, 35, 0.34) 8px, transparent 8px) 0 0 / 100% 1px no-repeat,
-		linear-gradient(to bottom, rgba(31, 40, 35, 0.34) 8px, transparent 8px) 0 0 / 1px 100% no-repeat,
-		linear-gradient(to left, rgba(31, 40, 35, 0.34) 8px, transparent 8px) 100% 100% / 100% 1px no-repeat,
-		linear-gradient(to top, rgba(31, 40, 35, 0.34) 8px, transparent 8px) 100% 100% / 1px 100% no-repeat;
+		linear-gradient(to right, rgba(54, 36, 35, 0.34) 8px, transparent 8px) 0 0 / 100% 1px no-repeat,
+		linear-gradient(to bottom, rgba(54, 36, 35, 0.34) 8px, transparent 8px) 0 0 / 1px 100% no-repeat,
+		linear-gradient(to left, rgba(54, 36, 35, 0.34) 8px, transparent 8px) 100% 100% / 100% 1px no-repeat,
+		linear-gradient(to top, rgba(54, 36, 35, 0.34) 8px, transparent 8px) 100% 100% / 1px 100% no-repeat;
 	opacity: 0.8;
 	transition: opacity 0.25s ease;
 }
@@ -121,19 +121,19 @@ html[data-theme='bamboo-ink'] .card:not(.heartbeat-container)::after {
 	pointer-events: none;
 	background: linear-gradient(
 		to bottom,
-		rgba(62, 123, 94, 0.5) 0%,
-		rgba(62, 123, 94, 0.5) 46%,
+		rgba(171, 57, 51, 0.5) 0%,
+		rgba(171, 57, 51, 0.5) 46%,
 		transparent 46%,
 		transparent 54%,
-		rgba(62, 123, 94, 0.5) 54%,
-		rgba(62, 123, 94, 0.5) 100%
+		rgba(171, 57, 51, 0.5) 54%,
+		rgba(171, 57, 51, 0.5) 100%
 	);
 	opacity: 0.6;
 	transition: opacity 0.25s ease;
 }
 
 html[data-theme='bamboo-ink'] .card:not(.heartbeat-container):not(article):not(.bg-article):hover {
-	border-color: rgba(55, 107, 82, 0.36);
+	border-color: rgba(159, 52, 47, 0.36);
 }
 
 html[data-theme='bamboo-ink'] .card:not(.heartbeat-container):not(article):not(.bg-article):hover::before,
@@ -144,79 +144,79 @@ html[data-theme='bamboo-ink'] .card:not(.heartbeat-container):not(article):not(.
 /* Quiet celadon circular like button */
 html[data-theme='bamboo-ink'] .heartbeat-container:not(.article-like) {
 	border-radius: 9999px !important;
-	background: rgba(252, 253, 251, 0.85) !important;
-	border: 1px solid rgba(62, 123, 94, 0.28) !important;
+	background: rgba(253, 252, 251, 0.85) !important;
+	border: 1px solid rgba(171, 57, 51, 0.28) !important;
 	box-shadow: none !important;
 }
 
 html[data-theme='bamboo-ink'] .heartbeat-container:not(.article-like) .like-count-badge {
-	background-color: #3e7b5e !important;
-	color: #fafbf9 !important;
+	background-color: #ab3933 !important;
+	color: #fbfaf9 !important;
 	box-shadow: none !important;
 }
 
 /* Bamboo-ink music controls */
 html[data-theme='bamboo-ink'] .music-progress-track {
-	background-color: rgba(62, 123, 94, 0.12) !important;
+	background-color: rgba(171, 57, 51, 0.12) !important;
 }
 
 html[data-theme='bamboo-ink'] .music-play-btn {
-	background-color: rgba(252, 253, 251, 0.9) !important;
-	border: 1px solid rgba(62, 123, 94, 0.32);
+	background-color: rgba(253, 252, 251, 0.9) !important;
+	border: 1px solid rgba(171, 57, 51, 0.32);
 	box-shadow: none;
 }
 
 html[data-theme='bamboo-ink'] .music-play-btn:hover {
-	background-color: rgba(136, 196, 168, 0.16) !important;
-	border-color: #3e7b5e;
+	background-color: rgba(204, 132, 128, 0.16) !important;
+	border-color: #ab3933;
 }
 
 /* Share & Bloggers filter pills */
 html[data-theme='bamboo-ink'] .filter-pill {
 	border-radius: 8px !important;
-	background-color: rgba(252, 253, 251, 0.78);
-	border-color: rgba(62, 123, 94, 0.22);
+	background-color: rgba(253, 252, 251, 0.78);
+	border-color: rgba(171, 57, 51, 0.22);
 	color: var(--color-secondary);
 }
 
 html[data-theme='bamboo-ink'] .filter-pill:hover {
-	border-color: rgba(62, 123, 94, 0.55);
-	color: #1e2924;
+	border-color: rgba(171, 57, 51, 0.55);
+	color: #3b2322;
 }
 
 html[data-theme='bamboo-ink'] .filter-pill-active {
-	background-color: #3e7b5e !important;
-	border-color: #3e7b5e !important;
-	color: #fafbf9 !important;
+	background-color: #ab3933 !important;
+	border-color: #ab3933 !important;
+	color: #fbfaf9 !important;
 	box-shadow: none !important;
 }
 
 /* Bamboo-ink brand button */
 html[data-theme='bamboo-ink'] .brand-btn {
 	border-radius: 8px;
-	background: #3e7b5e;
-	color: #fafbf9;
-	border: 1px solid #3e7b5e;
+	background: #ab3933;
+	color: #fbfaf9;
+	border: 1px solid #ab3933;
 	box-shadow: none;
 }
 
 html[data-theme='bamboo-ink'] .brand-btn:hover {
-	background: #2f634a;
-	border-color: #2f634a;
+	background: #982b25;
+	border-color: #982b25;
 }
 
 html[data-theme='bamboo-ink'] .nav-card-avatar {
 	border-radius: 8px !important;
 	padding: 2px;
-	background: #f0f1ea;
-	border: 1px solid rgba(55, 107, 82, 0.3);
+	background: #f1edea;
+	border: 1px solid rgba(159, 52, 47, 0.3);
 	box-shadow: none !important;
 }
 
 html[data-theme='bamboo-ink'] .nav-hover-pill {
 	border-radius: 8px !important;
-	background: rgba(55, 107, 82, 0.1) !important;
-	border: 1px solid rgba(55, 107, 82, 0.28) !important;
+	background: rgba(159, 52, 47, 0.1) !important;
+	border: 1px solid rgba(159, 52, 47, 0.28) !important;
 }
 
 /* ==========================================================================

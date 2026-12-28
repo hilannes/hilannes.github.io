@@ -2,7 +2,7 @@ html[data-theme='bamboo-ink'] main:has(> .home-cards) .card.squircle.home-profil
 	padding: 0;
 	overflow: visible;
 	z-index: 1;
-	--paper: linear-gradient(135deg, #f9fcf7ea, #ebf5efc9 62%, #d8eae0ce);
+	--paper: linear-gradient(135deg, #fdf9f6ea, #f6efeac9 62%, #ecddd6ce);
 }
 
 .jade-portrait {
@@ -43,12 +43,12 @@ html[data-theme='bamboo-ink'] main:has(> .home-cards) .card.squircle.home-profil
 	& .hi-card-avatar-frame {
 		display: block;
 		padding: 5px;
-		background: #fffdf4;
+		background: #fefcf5;
 		border-radius: 50%;
 		box-shadow:
 			inset 0 0 0 1px #c5ac7659,
-			0 3px 4px #174a3112,
-			0 12px 20px -9px #214b3854;
+			0 3px 4px #7e140e12,
+			0 12px 20px -9px #7e1e1a54;
 		outline-offset: 6px;
 	}
 	& .hi-card-avatar {
@@ -61,10 +61,10 @@ html[data-theme='bamboo-ink'] main:has(> .home-cards) .card.squircle.home-profil
 		overflow-wrap: anywhere;
 		font: 600 clamp(19px, 6vw, 24px) / 1.22 var(--font-averia);
 		letter-spacing: normal;
-		color: #233f35;
+		color: #672624;
 	}
 	& .text-linear {
-		background: linear-gradient(120deg, #21684f, #408b69, #154939);
+		background: linear-gradient(120deg, #a21712, #ba3731, #7c110e);
 		background-clip: text;
 	}
 }

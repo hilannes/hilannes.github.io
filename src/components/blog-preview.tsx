@@ -2,9 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
-import { motion } from 'motion/react'
 import { ArrowLeft, ArrowRight } from 'lucide-react'
-import { INIT_DELAY } from '@/consts'
 import { useMarkdownRender } from '@/hooks/use-markdown-render'
 import { useReadingFocus } from '@/hooks/use-reading-focus'
 import { useSize } from '@/hooks/use-size'
@@ -85,11 +83,7 @@ export function BlogPreview({ post, markdown, prev, next }: BlogPreviewProps) {
 			)}
 
 			<div className='mx-auto flex max-w-[1140px] justify-center gap-6 px-6 pt-28 pb-12 max-sm:px-0'>
-				<motion.article
-					initial={{ opacity: 0 }}
-					animate={{ opacity: 1 }}
-					transition={{ delay: Math.min(INIT_DELAY, 0.12) }}
-					className='card bg-article static flex-1 overflow-auto rounded-xl p-8'>
+				<article className='card bg-article static flex-1 overflow-auto rounded-xl p-8'>
 					<div>
 						<div className='article-title text-center text-2xl font-semibold'>{title}</div>
 
@@ -149,7 +143,7 @@ export function BlogPreview({ post, markdown, prev, next }: BlogPreviewProps) {
 							</nav>
 						)}
 					</div>
-				</motion.article>
+				</article>
 
 				{!isMobile && <BlogSidebar cover={cover} summary={summary} toc={toc} />}
 			</div>

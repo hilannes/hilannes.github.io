@@ -18,9 +18,9 @@ const leaves = [
 function blade(ctx: Brush, length: number, width: number, bend: number) {
 	ctx.scale(length, width)
 	const ink = ctx.createLinearGradient(0, -0.4, 0.7, 0.45)
-	ink.addColorStop(0, '#123e32')
-	ink.addColorStop(0.55, '#337c60')
-	ink.addColorStop(1, '#95b591')
+	ink.addColorStop(0, '#6f0f0c')
+	ink.addColorStop(0.55, '#b62621')
+	ink.addColorStop(1, '#ba928c')
 	ctx.fillStyle = ink
 	ctx.beginPath()
 	ctx.moveTo(0, 0)
@@ -31,7 +31,7 @@ function blade(ctx: Brush, length: number, width: number, bend: number) {
 	ctx.moveTo(0, 0)
 	ctx.quadraticCurveTo(0.54, -0.38, 1, bend)
 	ctx.lineTo(0.44, -0.08 + bend * 0.18)
-	ctx.fillStyle = '#f8d7808c'
+	ctx.fillStyle = '#f2d4868c'
 	ctx.fill()
 }
 
@@ -50,8 +50,8 @@ function blossom(ctx: Brush, x: number, y: number, size: number) {
 	ctx.scale(size, size)
 	const silk = ctx.createRadialGradient(0, 0, 0, 0, 0, 1)
 	silk.addColorStop(0, '#d5a655')
-	silk.addColorStop(0.46, '#fff2cc')
-	silk.addColorStop(1, '#fffef9')
+	silk.addColorStop(0.46, '#faf0d1')
+	silk.addColorStop(1, '#fefdfa')
 	ctx.fillStyle = silk
 	ctx.strokeStyle = '#bd944b99'
 	ctx.lineWidth = 0.04
@@ -73,7 +73,7 @@ function blossom(ctx: Brush, x: number, y: number, size: number) {
 }
 
 function drawBranches(ctx: Brush, time: number, breeze: number) {
-	ctx.fillStyle = '#385937'
+	ctx.fillStyle = '#7d3d35'
 	ctx.fill(stem)
 	for (const [x, y, angle, length, width, alpha] of leaves) {
 		const flutter = Math.sin(time * 1.4 + x * 0.09)

@@ -31,7 +31,7 @@
 				animation: bamboo-trace 1450ms ease-in-out both;
 			}
 			& > path + path {
-				stroke: #fff1b9;
+				stroke: #f8edc0;
 				stroke-width: 2;
 				animation-delay: 45ms;
 			}

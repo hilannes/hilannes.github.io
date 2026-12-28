@@ -91,9 +91,9 @@ export default function BambooPortrait({ children }: PropsWithChildren) {
 				<path pathLength='1' d={flight} />
 				<path pathLength='1' d={trail} />
 				<g style={{ offsetPath: `path('${flight}')` }} stroke='none'>
-					<path d='M-25 5Q-7 -10 15 0Q-2 9 -25 5' fill='#468468' />
-					<path d='M-25 5Q-7 -10 15 0Q-2 -2 -25 5' fill='#91b799' />
-					<path d='M-27 6Q-5 -2 13 0' stroke='#f4d994' strokeWidth='.9' />
+					<path d='M-25 5Q-7 -10 15 0Q-2 9 -25 5' fill='#ae413c' />
+					<path d='M-25 5Q-7 -10 15 0Q-2 -2 -25 5' fill='#bc908c' />
+					<path d='M-27 6Q-5 -2 13 0' stroke='#f3d995' strokeWidth='.9' />
 				</g>
 			</svg>
 			<canvas ref={ref} aria-hidden='true' />
