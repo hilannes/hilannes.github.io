@@ -1,0 +1,7 @@
+{
+	"name": "Lannes",
+	"short_name": "Lannes",
+	"start_url": "/",
+	"display": "browser",
+	"icons": [{ "src": "/images/avatar.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

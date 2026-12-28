@@ -1,0 +1,50 @@
+[
+	{
+		"slug": "digital-assistant",
+		"title": "数字化智能助手：替部门接住重复的问题",
+		"date": "2026-12-28",
+		"tags": ["AI 产品", "MCP"],
+		"summary": "一个部门专属智能助手的原型：能做什么、几处关键取舍、评测结果，以及还没做到的部分。",
+		"cover": "/images/projects/assistant.svg"
+	},
+	{
+		"slug": "sql-or-tools",
+		"title": "为什么不让大模型直接写 SQL",
+		"date": "2026-12-28",
+		"tags": ["AI 产品", "评测"],
+		"summary": "同一个模型，直接生成 SQL 答对 48%，改成调用封装好口径的工具后答对 97% 以上。",
+		"cover": "/images/covers/sql.svg"
+	},
+	{
+		"slug": "eval-104",
+		"title": "104 道题的评测集是怎么搭的",
+		"date": "2026-12-28",
+		"tags": ["评测"],
+		"summary": "题从哪来、分怎么打，还有两次只看抽查结果就会漏掉的退步。",
+		"cover": "/images/covers/eval.svg"
+	},
+	{
+		"slug": "purchase-funnel",
+		"title": "采购到付款漏斗：先定口径，再算数",
+		"date": "2026-12-28",
+		"tags": ["数据分析", "ERP"],
+		"summary": "一条需求走到哪一步了、算不算卡住，要先有明确的判定规则。用一套模拟数据走一遍。",
+		"cover": "/images/covers/funnel.svg"
+	},
+	{
+		"slug": "ai-daily-rules",
+		"title": "AI 情报日报的评分和选题规则",
+		"date": "2026-12-28",
+		"tags": ["AI 产品", "信息聚合"],
+		"summary": "20 多个信源里每天只留三五件事，靠的是四条打分规则和一条原则：人只调规则，不改内容。",
+		"cover": "/images/projects/daily.svg"
+	},
+	{
+		"slug": "competitive-analysis",
+		"title": "做一次竞品分析的步骤",
+		"date": "2026-12-28",
+		"tags": ["行业研究"],
+		"summary": "以商业遥感卫星平台为例，从划定范围、收集资料到得出判断，以及用 AI 检索时要防什么。",
+		"cover": "/images/projects/research.svg"
+	}
+]

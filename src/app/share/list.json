@@ -1,0 +1,170 @@
+[
+	{
+		"name": "Scrapling",
+		"url": "https://github.com/D4Vinci/Scrapling",
+		"logo": "/images/share/d4vinci.jpg",
+		"description": "Python 网页抓取框架，单次请求到整站爬取都能做，能处理 JS 渲染的页面，也带 MCP 接口。",
+		"tag": "数据采集",
+		"level": "deep"
+	},
+	{
+		"name": "MinerU",
+		"url": "https://github.com/opendatalab/MinerU",
+		"logo": "/images/share/opendatalab.jpg",
+		"description": "把 PDF、Office 这类复杂文档转成大模型好处理的 Markdown 和 JSON，版面分析和 OCR 都有。",
+		"tag": "文档解析",
+		"level": "deep"
+	},
+	{
+		"name": "academic-research-skills",
+		"url": "https://github.com/Imbad0202/academic-research-skills",
+		"logo": "/images/share/imbad0202.png",
+		"description": "给 Claude Code 用的学术研究技能包，覆盖调研、写作、评审、修改到定稿。",
+		"tag": "学术写作",
+		"level": "deep"
+	},
+	{
+		"name": "dbx",
+		"url": "https://github.com/t8y2/dbx",
+		"logo": "/images/share/t8y2.jpg",
+		"description": "轻量的跨平台数据库客户端，支持 100 多种数据库，内置 AI 助手、命令行和 MCP。",
+		"tag": "数据库",
+		"level": "deep"
+	},
+	{
+		"name": "superpowers",
+		"url": "https://github.com/obra/superpowers",
+		"logo": "/images/share/obra.jpg",
+		"description": "一套给编程 Agent 用的技能框架，先聊清需求、写计划，再动手实现。",
+		"tag": "AI 编程",
+		"level": "deep"
+	},
+	{
+		"name": "HelloGitHub",
+		"url": "https://github.com/521xueweihan/HelloGitHub",
+		"logo": "/images/share/521xueweihan.jpg",
+		"description": "分享 GitHub 上有趣、入门级开源项目的中文月刊，我用它发现新工具。",
+		"tag": "资源",
+		"level": "deep"
+	},
+	{
+		"name": "RuoYi",
+		"url": "https://github.com/yangzongzhuan/RuoYi",
+		"logo": "/images/share/yangzongzhuan.png",
+		"description": "基于 Spring Boot 的权限管理系统，适合用来理解企业后台的用户、角色和菜单权限。",
+		"tag": "企业系统",
+		"level": "deep"
+	},
+	{
+		"name": "Horizon",
+		"url": "https://github.com/Thysrael/Horizon",
+		"logo": "/images/share/thysrael.png",
+		"description": "用 AI 搭自己的新闻雷达，自动筛选并生成中英文简报。",
+		"tag": "信息聚合",
+		"level": "deep"
+	},
+	{
+		"name": "ImageGlass",
+		"url": "https://github.com/d2phap/ImageGlass",
+		"logo": "/images/share/d2phap.png",
+		"description": "快速的开源图片查看器，支持 90 多种格式，用来代替系统自带的看图软件。",
+		"tag": "日常工具",
+		"level": "deep"
+	},
+	{
+		"name": "orca",
+		"url": "https://github.com/stablyai/orca",
+		"logo": "/images/share/stablyai.png",
+		"description": "用自己的订阅同时运行多个编程 Agent，桌面、手机和远程环境都能用。",
+		"tag": "AI 编程",
+		"level": "deep"
+	},
+	{
+		"name": "paperclip",
+		"url": "https://github.com/paperclipai/paperclip",
+		"logo": "/images/share/paperclipai.png",
+		"description": "管理工作中多个 Agent 的开源应用。",
+		"tag": "Agent",
+		"level": "deep"
+	},
+	{
+		"name": "2025-blog-public",
+		"url": "https://github.com/YYsuni/2025-blog-public",
+		"logo": "/images/share/yysuni.png",
+		"description": "这个网站就是用它改的。纯静态的个人博客，不需要服务器。",
+		"tag": "博客",
+		"level": "deep"
+	},
+	{
+		"name": "andrej-karpathy-skills",
+		"url": "https://github.com/multica-ai/andrej-karpathy-skills",
+		"logo": "/images/share/multica-ai.png",
+		"description": "一个 CLAUDE.md 文件，把 Karpathy 总结的大模型写代码常见问题变成约束规则。",
+		"tag": "AI 编程",
+		"level": "light"
+	},
+	{
+		"name": "TrendRadar",
+		"url": "https://github.com/sansan0/TrendRadar",
+		"logo": "/images/share/sansan0.jpg",
+		"description": "热点和舆情监控工具，聚合多个平台和 RSS，用 AI 筛选后推送到手机。",
+		"tag": "信息聚合",
+		"level": "light"
+	},
+	{
+		"name": "cli",
+		"url": "https://github.com/larksuite/cli",
+		"logo": "/images/share/larksuite.png",
+		"description": "飞书官方命令行工具，覆盖消息、文档、多维表格、日历等，也能给 Agent 用。",
+		"tag": "办公",
+		"level": "light"
+	},
+	{
+		"name": "skills",
+		"url": "https://github.com/mattpocock/skills",
+		"logo": "/images/share/mattpocock.png",
+		"description": "一位资深工程师公开的 Agent 技能合集，可以参考别人怎么写 skill。",
+		"tag": "AI 编程",
+		"level": "light"
+	},
+	{
+		"name": "daily_stock_analysis",
+		"url": "https://github.com/ZhuLinsen/daily_stock_analysis",
+		"logo": "/images/share/zhulinsen.jpg",
+		"description": "用大模型做多市场股票分析的开源系统，包括行情、新闻、看板和定时推送。",
+		"tag": "数据分析",
+		"level": "light"
+	},
+	{
+		"name": "codex",
+		"url": "https://github.com/openai/codex",
+		"logo": "/images/share/openai.png",
+		"description": "OpenAI 的终端编程 Agent。",
+		"tag": "AI 编程",
+		"level": "light"
+	},
+	{
+		"name": "openclaw",
+		"url": "https://github.com/openclaw/openclaw",
+		"logo": "/images/share/openclaw.jpg",
+		"description": "跨平台的开源个人 AI 助手。",
+		"tag": "Agent",
+		"level": "light"
+	},
+	{
+		"name": "academic-research-skills-codex",
+		"url": "https://github.com/Imbad0202/academic-research-skills-codex",
+		"logo": "/images/share/imbad0202.png",
+		"description": "academic-research-skills 的 Codex 版本。",
+		"tag": "学术写作",
+		"level": "light"
+	},
+	{
+		"name": "omarchy",
+		"url": "https://github.com/omacom/omarchy",
+		"logo": "/images/share/omacom.png",
+		"description": "风格鲜明的 Linux 桌面发行版。",
+		"tag": "操作系统",
+		"level": "light"
+	}
+]

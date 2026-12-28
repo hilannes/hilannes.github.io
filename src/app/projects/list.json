@@ -1,0 +1,57 @@
+{
+	"main": [
+		{
+			"name": "基于 LLM 与 MCP 的数字化智能助手",
+			"period": "2026.12",
+			"role": "产品设计与原型开发",
+			"description": "部门专属的智能助手原型。同事用大白话提问，它负责查业务数据、回答系统操作问题、登记工单转给老师，单据到期时提醒责任人。全部使用模拟数据。",
+			"image": "/images/projects/assistant.svg",
+			"tags": ["AI 产品", "MCP", "离线评测"],
+			"facts": [
+				{ "value": "18 个", "label": "MCP 工具" },
+				{ "value": "104 道", "label": "离线评测题，每题跑 3 次" },
+				{ "value": "97% 以上", "label": "数据题准确率，直接生成 SQL 是 48%" }
+			],
+			"article": "/blog/digital-assistant",
+			"github": "https://github.com/ahahmohammad552-ux/llm-mcp-digital-assistant"
+		},
+		{
+			"name": "教务协同管理系统",
+			"period": "2025.12 – 2026.03",
+			"role": "产品设计",
+			"description": "材料申报、项目管理原来靠线下流转。我梳理了各个角色怎么配合，设计统一入口、状态流转和角色权限，覆盖 8 类协同场景、10 个功能模块。系统已投入使用，申报、审核、归档都改到了线上。",
+			"image": "/images/projects/workflow.svg",
+			"tags": ["流程线上化", "角色权限", "状态流转"]
+		},
+		{
+			"name": "遥感卫星平台竞品分析",
+			"period": "2026.08",
+			"role": "市场研究",
+			"description": "对比光学与 SAR 两类商业遥感卫星平台的技术参数、星座计划和成本特点，用波特五力和 SWOT 拆解行业结构。只使用公开资料，共 140 余篇。",
+			"image": "/images/projects/research.svg",
+			"tags": ["竞品分析", "行业研究"],
+			"article": "/blog/competitive-analysis"
+		},
+		{
+			"name": "AI 情报日报",
+			"period": "2026.04 – 2026.05",
+			"role": "产品设计与开发",
+			"description": "从 20 多个英文一手信源抓取 AI 新闻，按规则打分筛选，每天整理成 3–5 篇主题文章和若干快讯，约 5 分钟读完，每条都能点回原文。",
+			"image": "/images/projects/daily.svg",
+			"tags": ["信息聚合", "评分规则"],
+			"article": "/blog/ai-daily-rules"
+		}
+	],
+	"joined": [
+		{
+			"name": "车载智能 AI 助手",
+			"description": "面向行车场景的大模型语音助手方案。先由车端小模型召回候选意图，再区分知识问答和控车操作，过滤闲聊与噪音，最后通过 MCP 调用导航、空调、音乐等服务。停留在方案阶段，没有上线。",
+			"tags": ["语音助手", "意图识别", "MCP"]
+		},
+		{
+			"name": "新兴技术发展潜力预测与应用系统",
+			"description": "按行业汇总政策、企业、研究机构和专利信息，用专利热力图、知识图谱、旭日图和河流图展示技术的层级关系与逐年演化。",
+			"tags": ["技术情报", "知识图谱", "可视化"]
+		}
+	]
+}
