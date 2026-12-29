@@ -21,7 +21,7 @@ export default function BeianCard() {
 	}
 
 	return (
-		<Card order={styles.order} width={styles.width} height={styles.height} x={x} y={y} className='home-filing flex items-center justify-center max-sm:static'>
+		<Card order={styles.order} width={styles.width} height={styles.height} x={x} y={y} className='home-filing flex items-center justify-center max-home:static'>
 			{beian.link ? (
 				<Link href={beian.link} target='_blank' rel='noopener noreferrer' className='text-secondary text-xs transition-opacity hover:opacity-80'>
 					{beian.text}

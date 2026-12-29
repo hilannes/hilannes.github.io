@@ -97,8 +97,8 @@
 				display: none;
 			}
 		}
-		/* 手机按纵向阅读顺序呈现。 */
-		@media (max-width: 639px) {
+		/* 单列时按纵向阅读顺序呈现。 */
+		@media (max-width: 1159px) {
 			.home-art {
 				animation-delay: 80ms;
 			}

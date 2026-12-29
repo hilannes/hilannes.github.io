@@ -12,7 +12,7 @@ export default function ArtCard() {
 	const y = center.y - cardStyles.hiCard.height / 2 - styles.height - CARD_SPACING
 
 	return (
-		<Card className='home-art p-2 max-sm:static max-sm:translate-0' order={styles.order} width={styles.width} height={styles.height} x={x} y={y}>
+		<Card className='home-art p-2 max-home:static max-home:translate-0' order={styles.order} width={styles.width} height={styles.height} x={x} y={y}>
 			<img src={siteContent.artImage} alt='' className='art-card-img h-full w-full rounded-[32px] object-cover' />
 		</Card>
 	)

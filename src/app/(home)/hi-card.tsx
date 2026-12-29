@@ -51,7 +51,7 @@ export default function HiCard() {
 			height={styles.height}
 			x={x}
 			y={y}
-			className='home-profile relative text-center max-sm:static max-sm:translate-0'>
+			className='home-profile relative text-center max-home:static max-home:translate-0'>
 			{bamboo ? <BambooPortrait>{profile}</BambooPortrait> : profile}
 		</Card>
 	)

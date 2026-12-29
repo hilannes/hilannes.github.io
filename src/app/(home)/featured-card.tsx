@@ -14,7 +14,7 @@ export default function FeaturedCard() {
 	const y = center.y - cardStyles.clockCard.offset + CARD_SPACING + cardStyles.calendarCard.height + CARD_SPACING
 
 	return (
-		<Card order={styles.order} width={styles.width} height={styles.height} x={x} y={y} className='home-featured max-sm:static'>
+		<Card order={styles.order} width={styles.width} height={styles.height} x={x} y={y} className='home-featured max-home:static'>
 			<h2 className='text-secondary text-sm'>主打作品</h2>
 			<Link href={project.article!} className='group mt-2.5 block'>
 				<h3 className='group-hover:text-brand text-[15px] font-medium transition-colors'>{project.name}</h3>

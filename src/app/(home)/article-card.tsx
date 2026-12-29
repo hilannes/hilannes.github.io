@@ -18,7 +18,7 @@ export default function ArticleCard() {
 	if (!post) return null
 
 	return (
-		<Card order={styles.order} width={styles.width} height={styles.height} x={x} y={y} className='home-article space-y-2 max-sm:static'>
+		<Card order={styles.order} width={styles.width} height={styles.height} x={x} y={y} className='home-article space-y-2 max-home:static'>
 			<h2 className='text-secondary text-sm'>最新文章</h2>
 			<Link href={`/blog/${post.slug}`} className='flex transition-opacity hover:opacity-80'>
 				<img src={post.cover} alt='' className='mr-3 h-12 w-12 shrink-0 rounded-xl border object-cover' />

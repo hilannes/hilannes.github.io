@@ -6,6 +6,7 @@ import { create } from 'zustand'
 type SizeState = {
 	init: boolean
 	maxXL: boolean
+	maxHome: boolean
 	maxLG: boolean
 	maxMD: boolean
 	maxSM: boolean
@@ -16,6 +17,7 @@ type SizeState = {
 const initState = {
 	init: false,
 	maxXL: false,
+	maxHome: false,
 	maxLG: false,
 	maxMD: false,
 	maxSM: false,
@@ -29,6 +31,7 @@ const computeSize = (): Omit<SizeState, 'recalc'> => {
 		return {
 			init: true,
 			maxXL: width < 1280,
+			maxHome: width < 1160, // 和 globals.css 的 --breakpoint-home 一致
 			maxLG: width < 1024,
 			maxMD: width < 768,
 			maxSM: width < 640,
@@ -47,6 +50,7 @@ export const useSizeStore = create<SizeState>((set, get) => ({
 		if (
 			curr.init === next.init &&
 			curr.maxXL === next.maxXL &&
+			curr.maxHome === next.maxHome &&
 			curr.maxLG === next.maxLG &&
 			curr.maxMD === next.maxMD &&
 			curr.maxSM === next.maxSM &&

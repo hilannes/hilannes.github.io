@@ -8,6 +8,8 @@
 @plugin 'tailwindcss-animate';
 
 @theme {
+	/* 首页的多卡片排布至少要这么宽，再窄就改成单列 */
+	--breakpoint-home: 72.5rem;
 	--color-primary: #334f52;
 	--color-secondary: #7b888e;
 	--color-brand-secondary: #1fc9e7;

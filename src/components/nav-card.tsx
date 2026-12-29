@@ -34,7 +34,7 @@ export default function NavCard() {
 	const pathname = usePathname().replace(/(.)\/$/, '$1')
 	const center = useCenterStore()
 	const [show, setShow] = useState(false)
-	const { maxSM } = useSize()
+	const { maxSM, maxHome } = useSize()
 	const [hoveredIndex, setHoveredIndex] = useState<number>(0)
 	const { siteContent } = useConfigStore()
 	const styles = cardStyles.navCard
@@ -49,7 +49,8 @@ export default function NavCard() {
 		setShow(true)
 	}, [])
 
-	const form = pathname === '/' && !maxSM ? 'full' : 'icons'
+	const homeStacked = pathname === '/' && maxHome
+	const form = pathname === '/' && !homeStacked ? 'full' : 'icons'
 
 	const itemHeight = form === 'full' ? 52 : 28
 
@@ -80,7 +81,7 @@ export default function NavCard() {
 		}
 	}, [hoveredIndex, activeIndex, form])
 
-	if (maxSM) position = { x: center.x - size.width / 2, y: 16 }
+	if (maxSM || homeStacked) position = { x: center.x - size.width / 2, y: 16 }
 
 	if (show)
 		return (

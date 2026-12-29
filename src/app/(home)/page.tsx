@@ -16,7 +16,7 @@ import { getActiveThemeId, useConfigStore } from '@/stores/config-store'
 import { useLayoutEffect, useState } from 'react'
 
 export default function Home() {
-	const { maxSM, init } = useSize()
+	const { maxHome, init } = useSize()
 	const { siteContent } = useConfigStore()
 	const [opening, setOpening] = useState(() => getActiveThemeId(siteContent) === 'bamboo-ink')
 
@@ -42,15 +42,15 @@ export default function Home() {
 	}, [init, opening])
 
 	return (
-		<div data-opening={opening || undefined} className='home-cards max-sm:flex max-sm:flex-col max-sm:items-center max-sm:gap-6 max-sm:pt-28 max-sm:pb-20'>
+		<div data-opening={opening || undefined} className='home-cards max-home:flex max-home:flex-col max-home:items-center max-home:gap-6 max-home:pt-28 max-home:pb-20'>
 			<ArtCard />
 			<HiCard />
-			{!maxSM && <ClockCard />}
-			{!maxSM && <CalendarCard />}
+			{!maxHome && <ClockCard />}
+			{!maxHome && <CalendarCard />}
 			<SocialButtons />
 			<FeaturedCard />
 			<ArticleCard />
-			{!maxSM && <ShareCard />}
+			{!maxHome && <ShareCard />}
 			<BeianCard />
 		</div>
 	)

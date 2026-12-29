@@ -17,8 +17,8 @@ export default function SocialButtons() {
 	if (!init) return null
 
 	return (
-		<motion.div className='absolute max-sm:static' animate={{ left: x, top: y }} initial={{ left: x, top: y }}>
-			<div className='home-social absolute top-0 left-0 flex flex-row-reverse items-center gap-3 max-sm:static' style={{ width: styles.width }}>
+		<motion.div className='absolute max-home:static' animate={{ left: x, top: y }} initial={{ left: x, top: y }}>
+			<div className='home-social absolute top-0 left-0 flex flex-row-reverse items-center gap-3 max-home:static' style={{ width: styles.width }}>
 				{buttons.map(button => (
 					<motion.a
 						key={button.id}

@@ -167,7 +167,7 @@ html[data-theme='bamboo-ink'] main:has(> .home-cards) {
 			inset 0 1px #ffffff75,
 			0 8px 22px -10px #762b2738 !important;
 	}
-	@media (max-width: 639px) {
+	@media (max-width: 1159px) {
 		.home-cards .card.squircle {
 			max-width: calc(100vw - 32px);
 			position: relative;
