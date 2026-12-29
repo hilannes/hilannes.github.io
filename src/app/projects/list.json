@@ -36,7 +36,7 @@
 			"name": "AI 情报日报",
 			"period": "2026.06",
 			"role": "产品设计与原型开发",
-			"description": "参考开源项目 Horizon 的思路，从 9 个 RSS 源、Hacker News 和 Dev.to 抓取 24 小时内的 AI 资讯，去重筛选后由大模型从相关性、重要性、新颖性和可行动性四个方面评分，生成中文日报。",
+			"description": "参考开源项目 Horizon 的思路，从 7 个 RSS 源、Hacker News 和 Dev.to 抓取 24 小时内的 AI 资讯，去重筛选后由大模型从相关性、重要性、新颖性和可行动性四个方面评分，生成中文日报。",
 			"image": "/images/projects/daily.svg",
 			"tags": ["信息聚合", "AI 应用"]
 		}
