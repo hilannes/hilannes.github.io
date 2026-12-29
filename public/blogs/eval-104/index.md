@@ -42,4 +42,4 @@
 - 规则在同一套题上反复调过，分数会偏高；
 - 评审也有波动，同样的回答两轮之间会差 0.1 分左右。
 
-测试题、打分脚本和完整报告在[仓库的 eval 目录](https://github.com/ahahmohammad552-ux/llm-mcp-digital-assistant/tree/main/eval)。
+测试题、打分脚本和完整报告在[仓库的 eval 目录](https://github.com/hilannes/llm-mcp-digital-assistant/tree/main/eval)。

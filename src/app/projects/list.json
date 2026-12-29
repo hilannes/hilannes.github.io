@@ -13,7 +13,7 @@
 				{ "value": "97% 以上", "label": "数据题准确率，直接生成 SQL 为 48%" }
 			],
 			"article": "/blog/digital-assistant",
-			"github": "https://github.com/ahahmohammad552-ux/llm-mcp-digital-assistant"
+			"github": "https://github.com/hilannes/llm-mcp-digital-assistant"
 		},
 		{
 			"name": "教务协同管理系统",

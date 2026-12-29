@@ -64,4 +64,4 @@
 
 我是产品负责人，定痛点、范围、统计口径、工具怎么拆和评分规则，试问了 5 轮并打满意度分。方案起草、写代码、造模拟数据和跑评测由 Claude Code 完成。
 
-代码、PRD、技术方案和完整评测报告都在 [GitHub 仓库](https://github.com/ahahmohammad552-ux/llm-mcp-digital-assistant)。
+代码、PRD、技术方案和完整评测报告都在 [GitHub 仓库](https://github.com/hilannes/llm-mcp-digital-assistant)。
