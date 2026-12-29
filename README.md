@@ -10,7 +10,7 @@
 | 项目作品 | `src/app/projects/list.json`，配图在 `public/images/projects/` |
 | 文章笔记 | `public/blogs/<文章名>/index.md`，并在 `public/blogs/index.json` 加一条 |
 | 开源工具 | `src/app/share/list.json`，`level` 填 `deep` 或 `light` |
-| 游戏经历 | `src/app/games/list.json`，`hours` 留空表示没有时长记录 |
+| 游戏经历 | `src/app/games/list.json`，`hours` 留空表示没有时长记录；`cover` 是 Steam 官方宣传图的地址，打不开时显示 `fallback` 插画 |
 | 个人简介 | `src/app/about/about.json` |
 
 主题由 `themeId` 决定，现在用的是圣诞主题 `christmas`，还可以换成 `glass-sky`、`glass-spring`、`lotus-moonlight`、`monochrome-grid`。

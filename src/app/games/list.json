@@ -4,62 +4,80 @@
 			"name": "FIFA / EA FC 系列",
 			"genre": "体育竞技",
 			"hours": 1890,
-			"image": "/images/games/football.webp",
+			"cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1811260/capsule_616x353.jpg",
+			"store": "https://store.steampowered.com/app/1811260/",
+			"fallback": "/images/games/football.webp",
 			"text": "涵盖 FIFA 21 至 23、EA FC 24 与 26 五个年度版本。"
 		},
 		{
 			"name": "足球经理系列",
 			"genre": "体育经营模拟",
 			"hours": 1830,
-			"image": "/images/games/manager.webp",
+			"cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2252570/capsule_616x353.jpg",
+			"store": "https://store.steampowered.com/app/2252570/",
+			"fallback": "/images/games/manager.webp",
 			"text": "以俱乐部经营为核心，涉及引援、阵容、战术与青训。2024 版 1,530 小时，2026 版 300 小时。"
 		},
 		{
 			"name": "文明 6",
 			"genre": "回合制策略",
 			"hours": 347,
-			"image": "/images/games/hexes.webp",
+			"cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/289070/e3dbc9f9cd39e532508508daa069b8ef05b340f7/capsule_616x353.jpg",
+			"store": "https://store.steampowered.com/app/289070/",
+			"fallback": "/images/games/hexes.webp",
 			"text": "围绕探索、扩张、科技与外交展开的回合制策略。"
 		},
 		{
 			"name": "刺客信条系列",
 			"genre": "开放世界动作",
 			"hours": 276,
-			"image": "/images/games/longship.webp",
+			"cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2208920/capsule_616x353.jpg",
+			"store": "https://store.steampowered.com/app/2208920/",
+			"fallback": "/images/games/longship.webp",
 			"text": "《英灵殿》172 小时，《起源》104 小时。"
 		},
 		{
 			"name": "博得之门 3",
 			"genre": "角色扮演",
 			"hours": 248,
-			"image": "/images/games/dice.webp",
+			"cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1086940/59827b3d0abf2f29adacfe72fdfd11059d6974e2/capsule_616x353.jpg",
+			"store": "https://store.steampowered.com/app/1086940/",
+			"fallback": "/images/games/dice.webp",
 			"text": "基于龙与地下城规则，对话选择与骰子判定共同影响剧情走向。"
 		},
 		{
 			"name": "极限竞速：地平线 5",
 			"genre": "开放世界竞速",
 			"hours": 200,
-			"image": "/images/games/racing.webp",
+			"cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1551360/capsule_616x353.jpg",
+			"store": "https://store.steampowered.com/app/1551360/",
+			"fallback": "/images/games/racing.webp",
 			"text": "以墨西哥为舞台的开放世界竞速。"
 		},
 		{
 			"name": "荒野大镖客：救赎 2",
 			"genre": "开放世界动作",
 			"hours": 140,
-			"image": "/images/games/frontier.webp",
+			"cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1174180/capsule_616x353.jpg",
+			"store": "https://store.steampowered.com/app/1174180/",
+			"fallback": "/images/games/frontier.webp",
 			"text": "西部题材，以人物叙事和开放世界细节见长。"
 		},
 		{
 			"name": "只狼：影逝二度",
 			"genre": "动作冒险",
 			"hours": 132,
-			"image": "/images/games/blade.webp",
+			"cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/814380/capsule_616x353.jpg",
+			"store": "https://store.steampowered.com/app/814380/",
+			"fallback": "/images/games/blade.webp",
 			"text": "以架势与格挡为核心的高难度动作游戏。"
 		},
 		{
 			"name": "守望先锋系列",
 			"genre": "团队射击",
-			"image": "/images/games/team.webp",
+			"cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2357570/capsule_616x353.jpg",
+			"store": "https://store.steampowered.com/app/2357570/",
+			"fallback": "/images/games/team.webp",
 			"text": "强调英雄定位与团队配合，涵盖初代与《归来》。"
 		}
 	],

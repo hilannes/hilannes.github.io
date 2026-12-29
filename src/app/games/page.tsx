@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import GameCover from './game-cover'
 import records from './list.json'
 
 export const metadata: Metadata = { title: '游戏经历' }
@@ -20,15 +21,15 @@ export default function Page() {
 				<p className='text-secondary mt-2.5 max-w-[640px] text-[15px] leading-relaxed'>
 					2021 年 6 月以来的游玩记录，共 {floor(all.length, 10)} 余款，有记录的时长约 {floor(total(all), 100)} 小时，以足球、策略和开放世界类为主。
 				</p>
-				<p className='text-secondary mt-3 text-xs'>配图为示意插画，不是游戏官方素材。“—”表示没有时长记录。</p>
+				<p className='text-secondary mt-3 text-xs'>宣传图引自 Steam 商店页，版权归各游戏发行商所有。“—”表示没有时长记录。</p>
 			</header>
 
 			<section>
 				<h2 className='section-title text-lg font-semibold'>重点游戏</h2>
 				<div className='mt-4 grid grid-cols-3 gap-6 max-lg:grid-cols-2 max-sm:grid-cols-1'>
-					{(records.featured as (Game & { genre: string; image: string; text: string })[]).map(game => (
+					{(records.featured as (Game & { genre: string; cover: string; store: string; fallback: string; text: string })[]).map(game => (
 						<article key={game.name} className='card relative flex flex-col p-4'>
-							<img src={game.image} alt='' width={800} height={450} loading='lazy' className='aspect-video w-full rounded-lg object-cover' />
+							<GameCover name={game.name} cover={game.cover} fallback={game.fallback} store={game.store} />
 							<div className='mt-4 flex items-baseline justify-between gap-3'>
 								<h3 className='text-[15px] font-semibold'>{game.name}</h3>
 								{game.hours && <span className='text-brand shrink-0 text-sm font-semibold tabular-nums'>{format(game.hours)} 小时</span>}
