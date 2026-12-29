@@ -1,7 +1,7 @@
 import { useCenterStore } from '@/hooks/use-center'
 import Card from '@/components/card'
 import { AVATAR_URL, getActiveThemeId, useConfigStore } from '@/stores/config-store'
-import BambooPortrait from './bamboo-portrait'
+import Portrait from './portrait'
 import cardStyles from '@/config/card-styles.json'
 import Link from 'next/link'
 
@@ -20,7 +20,7 @@ function getGreeting(hour: number) {
 export default function HiCard() {
 	const center = useCenterStore()
 	const { siteContent } = useConfigStore()
-	const bamboo = getActiveThemeId(siteContent) === 'bamboo-ink'
+	const festive = getActiveThemeId(siteContent) === 'christmas'
 	const greeting = getGreeting(new Date().getHours())
 	const styles = cardStyles.hiCard
 	const username = siteContent.meta.username
@@ -52,7 +52,7 @@ export default function HiCard() {
 			x={x}
 			y={y}
 			className='home-profile relative text-center max-home:static max-home:translate-0'>
-			{bamboo ? <BambooPortrait>{profile}</BambooPortrait> : profile}
+			{festive ? <Portrait>{profile}</Portrait> : profile}
 		</Card>
 	)
 }

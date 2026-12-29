@@ -1,0 +1,267 @@
+/* 圣诞主题：雪白信纸、松绿、蔓越莓红和一点金色。 */
+html[data-theme='christmas'] {
+	--fir: #1f4a38;
+	--fir-soft: #2f6b50;
+	--berry: #b3242f;
+	--berry-deep: #8c1822;
+	--gold: #c8994a;
+	--paper-grain: url('/images/theme/paper-grain.svg');
+}
+
+/* 背景由远到近：天色、雪林、圣诞树、灯串、飘雪 */
+.christmas-landscape {
+	background: linear-gradient(180deg, #d3e1dc 0%, #e6ece5 34%, #f5f1e8 68%, #f8f5ee 100%);
+}
+
+.christmas-forest {
+	position: absolute;
+	inset-inline: 0;
+	bottom: 0;
+	height: clamp(320px, 58vh, 620px);
+	background: url('/images/theme/forest.webp') center bottom / cover no-repeat;
+	mask-image: linear-gradient(transparent, #000 22%);
+}
+
+.christmas-tree {
+	position: absolute;
+	bottom: -1.5vh;
+	aspect-ratio: 2 / 3;
+	background: url('/images/theme/tree.webp') center / contain no-repeat;
+}
+
+.christmas-tree[data-side='right'] {
+	right: calc(-13vh - 2vw);
+	height: 94vh;
+}
+
+.christmas-tree[data-side='left'] {
+	left: calc(-17vh - 1vw);
+	height: 58vh;
+	transform: scaleX(-1);
+	opacity: 0.9;
+}
+
+.christmas-lights {
+	position: absolute;
+	inset: -6px 0 auto;
+	height: 74px;
+	background: url('/images/theme/lights.svg') 0 0 / 420px 74px repeat-x;
+}
+
+.christmas-lights::before,
+.christmas-lights::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	background: url('/images/theme/lights-glow.svg') 0 0 / 420px 74px repeat-x;
+}
+
+.christmas-lights::after {
+	background-position-x: 210px;
+}
+
+.christmas-snow {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.christmas-lights::before {
+		animation: christmas-twinkle 3.2s ease-in-out infinite;
+	}
+	.christmas-lights::after {
+		animation: christmas-twinkle 3.2s ease-in-out -1.6s infinite;
+	}
+}
+
+@keyframes christmas-twinkle {
+	50% {
+		opacity: 0.25;
+	}
+}
+
+/* 窄屏上正文会盖住两侧，树缩到右下角当点缀 */
+@media (max-width: 1024px) {
+	.christmas-tree[data-side='left'] {
+		display: none;
+	}
+	.christmas-tree[data-side='right'] {
+		right: -15vh;
+		height: 62vh;
+		opacity: 0.85;
+	}
+	.christmas-lights {
+		transform: scale(0.8);
+		transform-origin: 0 0;
+		width: 125%;
+	}
+}
+
+html[data-theme='christmas'] main :is(h1, h2, .article-title) {
+	font-family: 'Songti SC', 'STSong', 'Noto Serif CJK SC', SimSun, serif;
+	letter-spacing: 0.05em;
+}
+
+html[data-theme='christmas'] ::selection {
+	background: #cfe0d6;
+	color: #123024;
+}
+
+/* 文章标题下的金星 */
+html[data-theme='christmas'] .article-title::after {
+	content: '';
+	display: block;
+	width: 148px;
+	height: 16px;
+	margin: 16px auto 0;
+	background:
+		url('/images/theme/star.svg') center / 16px 16px no-repeat,
+		linear-gradient(90deg, transparent, var(--fir-soft) 40%, transparent 40% 60%, var(--fir-soft) 60%, transparent) center / 100% 1px no-repeat;
+}
+
+html[data-theme='christmas'] .prose blockquote {
+	border-inline-start: 2px solid var(--berry);
+	background: #2f6b500f;
+	padding: 0.5em 1em;
+}
+
+html[data-theme='christmas'] .card {
+	--radius: 16px;
+	border-radius: var(--radius) !important;
+	border: 1px solid #1f4a3826;
+	background: var(--paper-grain), var(--color-card);
+	backdrop-filter: none;
+	box-shadow:
+		0 6px 20px -4px #1d3d3020,
+		inset 0 1px #ffffff !important;
+	transition:
+		border-color 0.25s ease,
+		background-color 0.25s ease;
+}
+
+html[data-theme='christmas'] .card.squircle {
+	corner-shape: initial;
+}
+
+html[data-theme='christmas'] .card.static {
+	position: relative !important;
+}
+
+html[data-theme='christmas'] .card.bg-article {
+	background: var(--color-article);
+}
+
+/* 卡片顶边的缎带：红、金、绿三段细线 */
+html[data-theme='christmas'] .card:not(.home-nav)::before {
+	content: '';
+	position: absolute;
+	top: -1px;
+	left: 26px;
+	width: 58px;
+	height: 3px;
+	border-radius: 0 0 3px 3px;
+	pointer-events: none;
+	background: linear-gradient(90deg, var(--berry) 0 46%, var(--gold) 46% 58%, var(--fir-soft) 58%);
+}
+
+html[data-theme='christmas'] .card:not(article):not(.bg-article):hover {
+	border-color: #b3242f59;
+}
+
+/* 直接落在风景上的小标题，垫一张纸签 */
+html[data-theme='christmas'] .section-title {
+	width: fit-content;
+	padding: 5px 16px 6px 14px;
+	border-left: 3px solid var(--berry);
+	border-radius: 4px 10px 10px 4px;
+	background: #fffdf8eb;
+	box-shadow: 0 3px 10px -4px #1637293b;
+}
+
+/* 筛选按钮 */
+html[data-theme='christmas'] .filter-pill {
+	border-radius: 9999px !important;
+	background-color: #fffdf8d9;
+	border-color: #1f4a3833;
+	color: var(--color-secondary);
+}
+
+html[data-theme='christmas'] .filter-pill:hover {
+	border-color: #1f4a3880;
+	color: var(--fir);
+}
+
+html[data-theme='christmas'] .filter-pill-active {
+	background-color: var(--berry) !important;
+	border-color: var(--berry) !important;
+	color: #fffdf8 !important;
+}
+
+html[data-theme='christmas'] .brand-btn {
+	border-radius: 9px;
+	background: var(--berry);
+	color: #fffdf8;
+	border: 1px solid var(--berry);
+	box-shadow: none;
+}
+
+html[data-theme='christmas'] .brand-btn:hover {
+	background: var(--berry-deep);
+	border-color: var(--berry-deep);
+}
+
+html[data-theme='christmas'] .nav-card-avatar {
+	background: #fbf6ea;
+	border: 1px solid #1f4a3833;
+	box-shadow: none !important;
+}
+
+html[data-theme='christmas'] .nav-hover-pill {
+	border-radius: 11px !important;
+	background: #b3242f14 !important;
+	border: 1px solid #b3242f33 !important;
+}
+
+/* 原生滚动条由右侧的糖果手杖代替 */
+html[data-theme='christmas'],
+html[data-theme='christmas'] * {
+	scrollbar-width: none;
+}
+
+html[data-theme='christmas']::-webkit-scrollbar,
+html[data-theme='christmas'] *::-webkit-scrollbar {
+	display: none;
+}
+
+/* 文章阅读聚焦：离视线远的段落略微变淡 */
+html[data-theme='christmas'] .prose[data-reading-focus='true'] > * {
+	transition: opacity 620ms cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+html[data-theme='christmas'] .prose[data-reading-focus='true'] > *[data-focus='active'] {
+	opacity: 1;
+}
+
+html[data-theme='christmas'] .prose[data-reading-focus='true'] > *[data-focus='near'] {
+	opacity: 0.78;
+}
+
+html[data-theme='christmas'] .prose[data-reading-focus='true'] > *[data-focus='far'] {
+	opacity: 0.48;
+}
+
+html[data-theme='christmas'] .prose[data-reading-focus='true'] > :is(pre, figure, table, .code-block-wrapper)[data-focus='far'] {
+	opacity: 0.62;
+}
+
+html[data-theme='christmas'] .prose[data-reading-focus='true'] > *[data-focus]:focus-within {
+	opacity: 1 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html[data-theme='christmas'] .prose[data-reading-focus='true'] > * {
+		transition: none;
+	}
+}

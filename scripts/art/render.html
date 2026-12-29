@@ -1,0 +1,11 @@
+<!doctype html><meta charset="utf-8"><style>html,body{margin:0;background:transparent}canvas{display:block}</style><canvas></canvas>
+<script type="module">
+import { scenes } from './scenes.js'
+const name = new URLSearchParams(location.search).get('scene')
+const { width, height, paint } = scenes[name]
+const canvas = document.querySelector('canvas')
+canvas.width = width
+canvas.height = height
+paint(canvas.getContext('2d'), width, height)
+document.title = 'done'
+</script>

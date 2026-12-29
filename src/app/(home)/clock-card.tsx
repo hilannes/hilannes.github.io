@@ -36,8 +36,8 @@ export default function ClockCard() {
 	return (
 		<Card order={styles.order} width={styles.width} height={styles.height} x={x} y={y} className='home-clock p-2'>
 			<div className='bg-secondary/20 card-rounded flex h-full w-full items-center justify-center gap-1.5 p-2'>
-				{theme === 'bamboo-ink' ? (
-					<BambooClock time={time} display={hours + ':' + minutes} seconds={showSeconds ? seconds : undefined} />
+				{theme === 'christmas' ? (
+					<WinterClock time={time} display={hours + ':' + minutes} seconds={showSeconds ? seconds : undefined} />
 				) : theme === 'lotus-moonlight' ? (
 					<time className='home-time' dateTime={hours + ':' + minutes + (showSeconds ? ':' + seconds : '')}>
 						{hours}:{minutes}
@@ -64,49 +64,36 @@ export default function ClockCard() {
 	)
 }
 
-const branches = '子丑寅卯辰巳午未申酉戌亥'
 const ticks = Array.from({ length: 60 }, (_, index) => {
 	const major = index % 5 === 0
-	return (
-		<line
-			key={index}
-			transform={`rotate(${index * 6})`}
-			y1='-46'
-			y2={major ? -40 : -44}
-			stroke={major ? 'var(--clock-gold)' : 'currentColor'}
-			strokeWidth={major ? 1.8 : 1}
-			opacity={major ? 1 : 0.52}
-		/>
-	)
+	return <line key={index} transform={`rotate(${index * 6})`} y1='-41' y2={major ? -35 : -39} stroke={major ? '#b3242f' : '#1f4a38'} strokeWidth={major ? 2 : 0.9} opacity={major ? 1 : 0.5} />
 })
 
-function BambooClock({ time, display, seconds }: { time: Date; display: string; seconds?: string }) {
+function untilChristmas(now: Date) {
+	const today = new Date(now.getFullYear(), now.getMonth(), now.getDate())
+	const next = new Date(now.getFullYear(), 11, 25)
+	if (today > next) next.setFullYear(next.getFullYear() + 1)
+	const days = Math.round((next.getTime() - today.getTime()) / 86400000)
+	return days === 0 ? '圣诞快乐' : `距圣诞 ${days} 天`
+}
+
+function WinterClock({ time, display, seconds }: { time: Date; display: string; seconds?: string }) {
 	const hour = time.getHours()
 	const minute = time.getMinutes() + (seconds ? time.getSeconds() / 60 : 0)
-	const branch = branches[Math.floor((hour + 1) / 2) % 12]
 	return (
 		<>
 			<svg aria-hidden='true' width='94' height='94' viewBox='-50 -50 100 100' strokeLinecap='round'>
-				<defs>
-					<linearGradient id='jade-dial' x2='0.8' y2='1'>
-						<stop stopColor='#aa6360' />
-						<stop offset='0.6' stopColor='#a63b38' />
-						<stop offset='1' stopColor='#912b29' />
-					</linearGradient>
-				</defs>
-				<circle r='49' stroke='#f2e1b4' fill='url(#jade-dial)' />
+				<circle r='47' fill='#fbf6ea' stroke='#d9b064' strokeWidth='3.4' />
 				{ticks}
-				<g stroke='currentColor'>
-					<line y1='4' y2='-23' strokeWidth='4' transform={`rotate(${hour * 30 + minute / 2})`} />
-					<line y1='5' y2='-35' strokeWidth='2.4' transform={`rotate(${minute * 6})`} />
-				</g>
-				{seconds && <line y1='9' y2='-38' stroke='var(--clock-gold)' transform={`rotate(${time.getSeconds() * 6})`} />}
-				<circle r='3.2' fill='var(--clock-gold)' />
+				<line y1='4' y2='-21' stroke='#1f4a38' strokeWidth='4' transform={`rotate(${hour * 30 + minute / 2})`} />
+				<line y1='6' y2='-32' stroke='#1f4a38' strokeWidth='2.4' transform={`rotate(${minute * 6})`} />
+				{seconds && <line y1='9' y2='-36' stroke='#b3242f' transform={`rotate(${time.getSeconds() * 6})`} />}
+				<circle r='3.6' fill='#b3242f' />
 			</svg>
 			<time className='home-time' dateTime={seconds ? display + ':' + seconds : display}>
 				{display}
 				{seconds && <small>:{seconds}</small>}
-				<span>{branch}时</span>
+				<span>{untilChristmas(time)}</span>
 			</time>
 		</>
 	)

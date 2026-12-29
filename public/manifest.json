@@ -3,5 +3,5 @@
 	"short_name": "Lannes",
 	"start_url": "/",
 	"display": "browser",
-	"icons": [{ "src": "/images/avatar.svg", "sizes": "any", "type": "image/svg+xml" }]
+	"icons": [{ "src": "/images/icon-192.png", "sizes": "192x192", "type": "image/png" }]
 }

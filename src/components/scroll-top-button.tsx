@@ -14,7 +14,7 @@ type ScrollTopButtonProps = {
 }
 
 export function ScrollTopButton({ className, delay }: ScrollTopButtonProps) {
-	const bamboo = useConfigStore(state => getActiveThemeId(state.siteContent) === 'bamboo-ink')
+	const festive = useConfigStore(state => getActiveThemeId(state.siteContent) === 'christmas')
 	const [show, setShow] = useState(false)
 	const [active, setActive] = useState(false)
 	useEffect(() => {
@@ -47,8 +47,8 @@ export function ScrollTopButton({ className, delay }: ScrollTopButtonProps) {
 			type='button'
 			aria-label='回到顶部'
 			title='回到顶部'
-			className={bamboo ? 'ink-scroll-top' : cn('card text-secondary static gap-2 rounded-full p-3 text-sm', className)}>
-			{bamboo ? <ArrowUpToLine aria-hidden='true' size={20} strokeWidth={1.75} /> : <TopSVG className='w-7' />}
+			className={festive ? 'festive-scroll-top' : cn('card text-secondary static gap-2 rounded-full p-3 text-sm', className)}>
+			{festive ? <ArrowUpToLine aria-hidden='true' size={20} strokeWidth={1.75} /> : <TopSVG className='w-7' />}
 		</motion.button>
 	)
 }

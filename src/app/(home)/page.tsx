@@ -1,7 +1,7 @@
 'use client'
 
-import './bamboo-home.css'
-import './bamboo-opening.css'
+import './home.css'
+import './opening.css'
 import HiCard from './hi-card'
 import ArtCard from './art-card'
 import ClockCard from './clock-card'
@@ -18,7 +18,7 @@ import { useLayoutEffect, useState } from 'react'
 export default function Home() {
 	const { maxHome, init } = useSize()
 	const { siteContent } = useConfigStore()
-	const [opening, setOpening] = useState(() => getActiveThemeId(siteContent) === 'bamboo-ink')
+	const [opening, setOpening] = useState(() => getActiveThemeId(siteContent) === 'christmas')
 
 	useLayoutEffect(() => {
 		if (!opening || !init) return
@@ -30,7 +30,7 @@ export default function Home() {
 		// 只等待本次开场的 CSS 动画，排除常驻的动效和其他页面的过渡。
 		let active = true
 		const frame = requestAnimationFrame(() => {
-			const animations = document.getAnimations().filter(a => a instanceof CSSAnimation && a.animationName.startsWith('bamboo-'))
+			const animations = document.getAnimations().filter(a => a instanceof CSSAnimation && a.animationName.startsWith('christmas-') && a.effect?.getTiming().iterations !== Infinity)
 			Promise.allSettled(animations.map(a => a.finished)).then(() => {
 				if (active) setOpening(false)
 			})

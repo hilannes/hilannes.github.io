@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { cn } from '@/lib/utils'
 import projects from './list.json'
 
-export const metadata: Metadata = { title: '我的项目' }
+export const metadata: Metadata = { title: '项目作品' }
 
 type Project = {
 	name: string
@@ -30,8 +30,7 @@ export default function Page() {
 			</div>
 
 			<section className='mt-4'>
-				<h2 className='text-lg font-semibold'>参与过的项目</h2>
-				<p className='text-secondary mt-1.5 text-sm'>以下两个项目我参与其中，不是主要完成人。</p>
+				<h2 className='section-title text-lg font-semibold'>协作项目</h2>
 				<div className='mt-4 grid grid-cols-2 gap-6 max-md:grid-cols-1'>
 					{projects.joined.map(project => (
 						<article key={project.name} className='card relative rounded-3xl p-5'>
@@ -80,7 +79,7 @@ function ProjectCard({ project, featured = false }: { project: Project; featured
 					<div className='mt-auto flex gap-3 pt-5'>
 						{project.article && (
 							<Link href={project.article} className={featured ? 'brand-btn px-4 py-2 text-sm' : 'hover:border-brand/40 bg-card rounded-lg border px-3.5 py-1.5 text-sm font-medium transition-colors'}>
-								{featured ? '看详情和录屏' : '看文章'}
+								{featured ? '项目详情' : '阅读全文'}
 							</Link>
 						)}
 						{project.github && (

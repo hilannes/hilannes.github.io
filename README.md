@@ -7,12 +7,15 @@
 | 想改什么 | 改哪个文件 |
 |---|---|
 | 站名、简介、GitHub 链接、主题 | `src/config/site-content.json` |
-| 我的项目 | `src/app/projects/list.json`，配图在 `public/images/projects/` |
-| 文章 | `public/blogs/<文章名>/index.md`，并在 `public/blogs/index.json` 加一条 |
-| 推荐分享 | `src/app/share/list.json`，`level` 填 `deep` 或 `light` |
-| 关于我 | `src/app/about/about.json` |
+| 项目作品 | `src/app/projects/list.json`，配图在 `public/images/projects/` |
+| 文章笔记 | `public/blogs/<文章名>/index.md`，并在 `public/blogs/index.json` 加一条 |
+| 开源工具 | `src/app/share/list.json`，`level` 填 `deep` 或 `light` |
+| 游戏经历 | `src/app/games/list.json`，`hours` 留空表示没有时长记录 |
+| 个人简介 | `src/app/about/about.json` |
 
-主题把 `themeId` 改成 `bamboo-ink`（现在用的朱红色"朱竹"）、`glass-sky`、`glass-spring`、`lotus-moonlight`、`monochrome-grid` 之一。
+主题由 `themeId` 决定，现在用的是圣诞主题 `christmas`，还可以换成 `glass-sky`、`glass-spring`、`lotus-moonlight`、`monochrome-grid`。
+
+圣诞主题的树、雪林、小镇、花环和游戏插画都由 `scripts/art/` 里的代码画出，用浏览器打开 `render.html?scene=<场景名>` 就能重画。
 
 ## 本地运行
 

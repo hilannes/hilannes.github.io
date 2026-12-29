@@ -2,12 +2,9 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { usePathname } from 'next/navigation'
-import './bamboo-scroll-rail.css'
+import './scroll-rail.css'
 
-const TICK_COUNT = 11
-const TICKS = Array.from({ length: TICK_COUNT }, (_, i) => i / (TICK_COUNT - 1))
-
-export function BambooScrollRail() {
+export function ScrollRail() {
 	const pathname = usePathname()
 	const trackRef = useRef<HTMLDivElement>(null)
 	const idleTimerRef = useRef<number | null>(null)
@@ -130,7 +127,7 @@ export function BambooScrollRail() {
 	return (
 		<aside
 			aria-label='页面阅读标尺'
-			className='bamboo-scroll-rail'
+			className='scroll-rail'
 			data-active={scrolling || hovering}
 			data-dragging={dragging}
 			onMouseEnter={() => setHovering(true)}
@@ -144,29 +141,17 @@ export function BambooScrollRail() {
 				aria-valuemin={0}
 				aria-valuemax={100}
 				aria-valuenow={percent}
-				className='bamboo-scroll-rail__track'
+				className='scroll-rail__track'
 				onPointerDown={handlePointerDown}
 				onPointerMove={handlePointerMove}
 				onPointerUp={handlePointerUp}
 				onPointerCancel={handlePointerUp}
 				onKeyDown={handleKeyDown}>
-				<div className='bamboo-scroll-rail__stem'>
-					<div className='bamboo-scroll-rail__fill' style={{ height: `${progress * 100}%` }} />
+				<div className='scroll-rail__stem'>
+					<div className='scroll-rail__fill' style={{ height: `${progress * 100}%` }} />
 				</div>
 
-				<div className='bamboo-scroll-rail__ticks' aria-hidden='true'>
-					{TICKS.map((pos, idx) => (
-						<span
-							key={idx}
-							className='bamboo-scroll-rail__tick'
-							data-major={idx === 0 || idx === TICK_COUNT - 1 || idx === Math.floor(TICK_COUNT / 2)}
-							data-passed={progress >= pos - 0.01}
-							style={{ top: `${pos * 100}%` }}
-						/>
-					))}
-				</div>
-
-				<div className='bamboo-scroll-rail__thumb' style={{ top: `${progress * 100}%` }} aria-hidden='true' />
+				<div className='scroll-rail__thumb' style={{ top: `${progress * 100}%` }} aria-hidden='true' />
 			</div>
 		</aside>
 	)

@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { AVATAR_URL } from '@/stores/config-store'
 import about from './about.json'
 
-export const metadata: Metadata = { title: '关于我' }
+export const metadata: Metadata = { title: '个人简介' }
 
 export default function Page() {
 	return (
@@ -18,7 +18,7 @@ export default function Page() {
 
 			<div className='grid grid-cols-12 items-start gap-5 max-md:grid-cols-1'>
 				<section className='card relative p-8 max-sm:p-6 md:col-span-7'>
-					<h2 className='text-lg font-semibold'>经历</h2>
+					<h2 className='text-lg font-semibold'>教育与实践经历</h2>
 					<ol className='mt-5 space-y-6'>
 						{about.experience.map(item => (
 							<li key={item.title}>
@@ -32,7 +32,7 @@ export default function Page() {
 
 				<div className='space-y-5 md:col-span-5'>
 					<section className='card relative p-6'>
-						<h2 className='text-lg font-semibold'>会做的事</h2>
+						<h2 className='text-lg font-semibold'>专业技能</h2>
 						<dl className='mt-4 space-y-4'>
 							{about.skills.map(item => (
 								<div key={item.name}>
@@ -44,7 +44,7 @@ export default function Page() {
 					</section>
 
 					<section className='card relative p-6'>
-						<h2 className='text-lg font-semibold'>关于这个站</h2>
+						<h2 className='text-lg font-semibold'>网站说明</h2>
 						<p className='text-secondary mt-3 text-[13px] leading-relaxed'>
 							改自开源项目{' '}
 							<a href='https://github.com/YYsuni/2025-blog-public' target='_blank' rel='noreferrer' className='text-brand underline underline-offset-2'>
@@ -53,7 +53,7 @@ export default function Page() {
 							，原作者 YYsuni，MIT 许可。文章由我和 AI 协作整理。按 Ctrl + K 可以搜索全站。
 						</p>
 						<Link href='/projects' className='brand-btn mt-4 inline-flex px-4 py-2 text-[13px]'>
-							看我的项目
+							查看项目作品
 						</Link>
 					</section>
 				</div>

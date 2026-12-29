@@ -1,0 +1,125 @@
+html[data-theme='christmas'] main:has(> .home-cards) .card.squircle.home-profile {
+	padding: 0;
+	overflow: visible;
+	z-index: 1;
+	--paper: linear-gradient(150deg, #fffefaf7, #f8f3e7ed);
+}
+
+.portrait {
+	--wind: 0;
+	position: relative;
+	isolation: isolate;
+	display: grid;
+	place-items: center;
+	align-content: center;
+	height: 100%;
+	gap: 14px;
+	padding: 12px;
+	border-radius: inherit;
+
+	/* 贺卡的金色内框 */
+	&::before {
+		content: '';
+		position: absolute;
+		inset: 9px;
+		z-index: -1;
+		border: 1px solid #c8994a73;
+		border-radius: 10px;
+		pointer-events: none;
+	}
+
+	& .portrait-sprig,
+	& .portrait-holly {
+		position: absolute;
+		pointer-events: none;
+		user-select: none;
+		max-width: none;
+		transform: rotate(calc(var(--wind) * 1deg));
+		transition: transform 700ms cubic-bezier(0.2, 0.8, 0.3, 1);
+		filter: drop-shadow(0 5px 5px #16372933);
+	}
+	& .portrait-sprig {
+		top: -44px;
+		left: -46px;
+		width: 196px;
+		transform-origin: 24% 24%;
+	}
+	& .portrait-holly {
+		right: -34px;
+		bottom: -30px;
+		width: 116px;
+		transform-origin: 52% 52%;
+	}
+	& .portrait-sparkle {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		overflow: visible;
+		pointer-events: none;
+	}
+
+	& .hi-card-avatar-frame {
+		display: block;
+		padding: 4px;
+		background: #fffdf8;
+		border-radius: 50%;
+		box-shadow:
+			inset 0 0 0 1px #c8994a80,
+			0 12px 22px -10px #16372980;
+		outline-offset: 6px;
+	}
+	& .hi-card-avatar {
+		display: block;
+		box-shadow: none !important;
+	}
+	& h1.font-averia {
+		margin: 0;
+		max-width: 100%;
+		overflow-wrap: anywhere;
+		font: 600 clamp(19px, 6vw, 24px) / 1.22 var(--font-averia);
+		letter-spacing: normal;
+		color: var(--fir);
+	}
+	& .text-linear {
+		background: linear-gradient(120deg, #c42a36, #8c1822);
+		background-clip: text;
+	}
+}
+
+/* 手机上冬青收回屏幕内，避免撑出横向滚动 */
+@media (max-width: 639px) {
+	.portrait .portrait-holly {
+		right: -12px;
+		width: 98px;
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.portrait-sprig {
+		animation: christmas-sway 7s ease-in-out infinite alternate;
+	}
+	.portrait-holly {
+		animation: christmas-sway 6s ease-in-out -2s infinite alternate-reverse;
+	}
+	.portrait-sparkle path {
+		transform-box: fill-box;
+		transform-origin: center;
+		animation: christmas-sparkle 3.6s ease-in-out infinite;
+	}
+}
+
+@keyframes christmas-sway {
+	from {
+		rotate: -1.6deg;
+	}
+	to {
+		rotate: 1.8deg;
+	}
+}
+@keyframes christmas-sparkle {
+	50% {
+		opacity: 0.15;
+		scale: 0.5;
+	}
+}

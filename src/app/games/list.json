@@ -1,0 +1,197 @@
+{
+	"featured": [
+		{
+			"name": "FIFA / EA FC 系列",
+			"genre": "体育竞技",
+			"hours": 1890,
+			"image": "/images/games/football.webp",
+			"text": "涵盖 FIFA 21 至 23、EA FC 24 与 26 五个年度版本。"
+		},
+		{
+			"name": "足球经理系列",
+			"genre": "体育经营模拟",
+			"hours": 1830,
+			"image": "/images/games/manager.webp",
+			"text": "以俱乐部经营为核心，涉及引援、阵容、战术与青训。2024 版 1,530 小时，2026 版 300 小时。"
+		},
+		{
+			"name": "文明 6",
+			"genre": "回合制策略",
+			"hours": 347,
+			"image": "/images/games/hexes.webp",
+			"text": "围绕探索、扩张、科技与外交展开的回合制策略。"
+		},
+		{
+			"name": "刺客信条系列",
+			"genre": "开放世界动作",
+			"hours": 276,
+			"image": "/images/games/longship.webp",
+			"text": "《英灵殿》172 小时，《起源》104 小时。"
+		},
+		{
+			"name": "博得之门 3",
+			"genre": "角色扮演",
+			"hours": 248,
+			"image": "/images/games/dice.webp",
+			"text": "基于龙与地下城规则，对话选择与骰子判定共同影响剧情走向。"
+		},
+		{
+			"name": "极限竞速：地平线 5",
+			"genre": "开放世界竞速",
+			"hours": 200,
+			"image": "/images/games/racing.webp",
+			"text": "以墨西哥为舞台的开放世界竞速。"
+		},
+		{
+			"name": "荒野大镖客：救赎 2",
+			"genre": "开放世界动作",
+			"hours": 140,
+			"image": "/images/games/frontier.webp",
+			"text": "西部题材，以人物叙事和开放世界细节见长。"
+		},
+		{
+			"name": "只狼：影逝二度",
+			"genre": "动作冒险",
+			"hours": 132,
+			"image": "/images/games/blade.webp",
+			"text": "以架势与格挡为核心的高难度动作游戏。"
+		},
+		{
+			"name": "守望先锋系列",
+			"genre": "团队射击",
+			"image": "/images/games/team.webp",
+			"text": "强调英雄定位与团队配合，涵盖初代与《归来》。"
+		}
+	],
+	"groups": [
+		{
+			"genre": "体育竞技",
+			"games": [
+				{ "name": "FIFA 23", "hours": 1026 },
+				{ "name": "EA FC 24", "hours": 635 },
+				{ "name": "FIFA 22", "hours": 140 },
+				{ "name": "EA FC 26", "hours": 80 },
+				{ "name": "FIFA 21", "hours": 9 },
+				{ "name": "足球经理 2024", "hours": 1530 },
+				{ "name": "足球经理 2026", "hours": 300 }
+			]
+		},
+		{
+			"genre": "策略",
+			"games": [
+				{ "name": "文明 6", "hours": 347 },
+				{ "name": "十字军之王", "hours": 254 },
+				{ "name": "纪元 1800", "hours": 26 },
+				{ "name": "维多利亚 3" },
+				{ "name": "钢铁雄心 4" }
+			]
+		},
+		{
+			"genre": "角色扮演",
+			"games": [
+				{ "name": "博得之门 3", "hours": 248 },
+				{ "name": "赛博朋克 2077", "hours": 118 },
+				{ "name": "艾尔登法环：黄金树之影", "hours": 92 },
+				{ "name": "黑神话：悟空", "hours": 58 },
+				{ "name": "卧龙：苍天陨落", "hours": 44 },
+				{ "name": "黑暗之魂 3", "hours": 36.7 },
+				{ "name": "最终幻想 7 重制版", "hours": 32 },
+				{ "name": "匹诺曹的谎言", "hours": 29 }
+			]
+		},
+		{
+			"genre": "动作冒险",
+			"games": [
+				{ "name": "刺客信条：英灵殿", "hours": 172 },
+				{ "name": "荒野大镖客：救赎 2", "hours": 140 },
+				{ "name": "只狼：影逝二度", "hours": 132 },
+				{ "name": "刺客信条：起源", "hours": 104 },
+				{ "name": "战神：诸神黄昏", "hours": 72 },
+				{ "name": "GTA 5", "hours": 65 },
+				{ "name": "漫威蜘蛛侠", "hours": 37.8 },
+				{ "name": "古墓丽影：暗影", "hours": 33.5 },
+				{ "name": "漫威银河护卫队", "hours": 19.5 },
+				{ "name": "凯娜：精神之桥", "hours": 16.2 },
+				{ "name": "瘟疫传说：安魂曲", "hours": 14.3 },
+				{ "name": "四海兄弟：最终版", "hours": 12 },
+				{ "name": "生化危机 7", "hours": 11.7 },
+				{ "name": "瘟疫传说：无罪", "hours": 10.5 },
+				{ "name": "灵媒", "hours": 10.5 },
+				{ "name": "不义联盟 2", "hours": 8 },
+				{ "name": "战神 4" },
+				{ "name": "鬼泣 5" },
+				{ "name": "最后生还者：重制版" },
+				{ "name": "永劫无间" },
+				{ "name": "战双帕弥什" }
+			]
+		},
+		{
+			"genre": "射击",
+			"games": [
+				{ "name": "战地 6", "hours": 50 },
+				{ "name": "光环：无限", "hours": 31 },
+				{ "name": "战地 1", "hours": 25.2 },
+				{ "name": "Ready or Not", "hours": 18 },
+				{ "name": "泰坦陨落 2", "hours": 6.5 },
+				{ "name": "守望先锋" },
+				{ "name": "守望先锋：归来" },
+				{ "name": "战地 5" },
+				{ "name": "战地 2042" },
+				{ "name": "使命召唤" },
+				{ "name": "使命召唤 2" },
+				{ "name": "使命召唤 14：二战" }
+			]
+		},
+		{
+			"genre": "竞速与模拟经营",
+			"games": [
+				{ "name": "极限竞速：地平线 5", "hours": 200 },
+				{ "name": "幻兽帕鲁", "hours": 103 },
+				{ "name": "潜水员戴夫", "hours": 58.7 },
+				{ "name": "微软模拟飞行 2020", "hours": 47 },
+				{ "name": "传奇商店", "hours": 21.1 },
+				{ "name": "极限竞速 8", "hours": 7.4 }
+			]
+		},
+		{
+			"genre": "剧情与文字冒险",
+			"games": [
+				{ "name": "火山的女儿", "hours": 48 },
+				{ "name": "行尸走肉：终极系列", "hours": 43.3 },
+				{ "name": "千恋万花", "hours": 25.3 },
+				{ "name": "底特律：变人", "hours": 13.2 },
+				{ "name": "蝙蝠侠：故事版", "hours": 10.4 },
+				{ "name": "云端之约" }
+			]
+		},
+		{
+			"genre": "合作与派对",
+			"games": [
+				{ "name": "糖豆人", "hours": 22.3 },
+				{ "name": "双人成行", "hours": 15.7 },
+				{ "name": "鹅鸭杀", "hours": 8.8 },
+				{ "name": "逃出生天", "hours": 5 },
+				{ "name": "你画我猜", "hours": 2.3 },
+				{ "name": "双影奇境" },
+				{ "name": "胡闹厨房" }
+			]
+		},
+		{
+			"genre": "独立与休闲",
+			"games": [
+				{ "name": "植物大战僵尸", "hours": 25 },
+				{ "name": "Inscryption", "hours": 17 },
+				{ "name": "杀戮尖塔", "hours": 15.6 },
+				{ "name": "记忆边境", "hours": 8 },
+				{ "name": "Lost:Find", "hours": 7 },
+				{ "name": "There Is No Game", "hours": 6.6 },
+				{ "name": "Idle Champions", "hours": 5 },
+				{ "name": "龟龟潜海记", "hours": 4 },
+				{ "name": "笼中窥梦", "hours": 3.3 },
+				{ "name": "寻找伪人", "hours": 3 },
+				{ "name": "杀戮尖塔 2" },
+				{ "name": "南瓜先生大冒险" }
+			]
+		}
+	]
+}

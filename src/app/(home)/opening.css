@@ -4,16 +4,16 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-	html[data-theme='bamboo-ink']:has(.home-cards[data-opening]) {
+	html[data-theme='christmas']:has(.home-cards[data-opening]) {
 		--arrive: cubic-bezier(0.19, 0.78, 0.24, 1);
 		overflow: hidden;
 
-		/* 竹影显现，金线从头像旁掠过。 */
-		.bamboo-landscape {
-			animation: bamboo-dawn 1550ms var(--arrive) backwards;
+		/* 雪景显现，一颗金星从头像旁掠过。 */
+		.christmas-landscape {
+			animation: christmas-dawn 1550ms var(--arrive) backwards;
 		}
 		.home-profile {
-			animation: bamboo-arrive 800ms var(--arrive) 90ms backwards;
+			animation: christmas-arrive 800ms var(--arrive) 90ms backwards;
 		}
 		.opening-brush {
 			position: absolute;
@@ -28,7 +28,7 @@
 			stroke-linecap: round;
 			& > path {
 				stroke-dasharray: 0.19 1;
-				animation: bamboo-trace 1450ms ease-in-out both;
+				animation: christmas-trace 1450ms ease-in-out both;
 			}
 			& > path + path {
 				stroke: #f8edc0;
@@ -37,25 +37,25 @@
 			}
 			& g {
 				offset-anchor: 0 0;
-				animation: bamboo-flight 1450ms ease-in-out both;
+				animation: christmas-flight 1450ms ease-in-out both;
 			}
 		}
 		.hi-card-avatar-frame {
-			animation: bamboo-portrait 720ms var(--arrive) 340ms backwards;
+			animation: christmas-portrait 720ms var(--arrive) 340ms backwards;
 		}
-		.jade-portrait canvas {
-			animation: bamboo-bloom 860ms var(--arrive) 460ms backwards;
+		.portrait :is(.portrait-sprig, .portrait-holly) {
+			animation: christmas-bloom 860ms var(--arrive) 460ms backwards;
 		}
-		.jade-portrait h1 {
-			animation: bamboo-arrive 600ms var(--arrive) 560ms backwards;
+		.portrait h1 {
+			animation: christmas-arrive 600ms var(--arrive) 560ms backwards;
 		}
 
 		/* 画卷展开，两侧向外舒展。 */
 		.home-art {
-			animation: bamboo-unfold 850ms var(--arrive) 680ms backwards;
+			animation: christmas-unfold 850ms var(--arrive) 680ms backwards;
 		}
 		:is(.home-nav, .home-clock, .home-calendar, .home-article, .home-share, .home-featured, .home-filing, .home-social > *) {
-			animation: bamboo-arrive 620ms var(--arrive) var(--cue) backwards;
+			animation: christmas-arrive 620ms var(--arrive) var(--cue) backwards;
 		}
 		.home-nav {
 			--cue: 820ms;
@@ -119,20 +119,20 @@
 	}
 }
 
-@keyframes bamboo-dawn {
+@keyframes christmas-dawn {
 	from {
 		opacity: 0.16;
 		scale: 1.035;
 	}
 }
-@keyframes bamboo-arrive {
+@keyframes christmas-arrive {
 	from {
 		visibility: hidden;
 		opacity: 0;
 		translate: var(--from, 0 22px);
 	}
 }
-@keyframes bamboo-unfold {
+@keyframes christmas-unfold {
 	from {
 		visibility: hidden;
 		opacity: 0;
@@ -143,7 +143,7 @@
 		clip-path: inset(0 round 14px);
 	}
 }
-@keyframes bamboo-portrait {
+@keyframes christmas-portrait {
 	from {
 		opacity: 0;
 		scale: 0.74;
@@ -154,14 +154,13 @@
 		scale: 1.025;
 	}
 }
-@keyframes bamboo-bloom {
+@keyframes christmas-bloom {
 	from {
 		opacity: 0;
-		scale: 0.88;
-		rotate: -4deg;
+		scale: 0.8;
 	}
 }
-@keyframes bamboo-trace {
+@keyframes christmas-trace {
 	from {
 		stroke-dashoffset: 0.2;
 		opacity: 0;
@@ -175,7 +174,7 @@
 		opacity: 0;
 	}
 }
-@keyframes bamboo-flight {
+@keyframes christmas-flight {
 	from {
 		offset-distance: 0%;
 		opacity: 0;

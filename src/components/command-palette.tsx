@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { AnimatePresence, motion } from 'motion/react'
-import { BookOpen, FileText, FolderGit2, Home, Search, Share2, User } from 'lucide-react'
+import { BookOpen, FileText, FolderGit2, Gamepad2, Home, Search, Share2, User } from 'lucide-react'
 import { posts } from '@/lib/posts'
 import { cn } from '@/lib/utils'
 
@@ -31,10 +31,11 @@ type CommandItem =
 
 const NAV_COMMANDS: Extract<CommandItem, { type: 'nav' }>[] = [
 	{ id: 'nav-home', type: 'nav', label: '首页', href: '/', keywords: 'home index', icon: Home },
-	{ id: 'nav-projects', type: 'nav', label: '我的项目', subtitle: '做过和参与过的项目', href: '/projects', keywords: 'projects 作品', icon: FolderGit2 },
-	{ id: 'nav-blog', type: 'nav', label: '近期文章', subtitle: '项目复盘和方法笔记', href: '/blog', keywords: 'blog posts 博客', icon: BookOpen },
-	{ id: 'nav-share', type: 'nav', label: '推荐分享', subtitle: '在学、在用的 GitHub 项目', href: '/share', keywords: 'share github 工具', icon: Share2 },
-	{ id: 'nav-about', type: 'nav', label: '关于我', href: '/about', keywords: 'about me', icon: User }
+	{ id: 'nav-projects', type: 'nav', label: '项目作品', subtitle: '主要项目与协作项目', href: '/projects', keywords: 'projects 作品', icon: FolderGit2 },
+	{ id: 'nav-blog', type: 'nav', label: '文章笔记', subtitle: '项目复盘与方法总结', href: '/blog', keywords: 'blog posts 博客', icon: BookOpen },
+	{ id: 'nav-share', type: 'nav', label: '开源工具', subtitle: 'GitHub 开源项目清单', href: '/share', keywords: 'share github 工具', icon: Share2 },
+	{ id: 'nav-games', type: 'nav', label: '游戏经历', subtitle: '游玩记录与时长', href: '/games', keywords: 'games', icon: Gamepad2 },
+	{ id: 'nav-about', type: 'nav', label: '个人简介', href: '/about', keywords: 'about me', icon: User }
 ]
 
 const blogCommands: Extract<CommandItem, { type: 'blog' }>[] = posts.map(post => ({

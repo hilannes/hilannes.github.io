@@ -9,7 +9,7 @@ import { ThemeBackground } from './backgrounds/theme-background'
 import NavCard from '@/components/nav-card'
 import { ScrollTopButton } from '@/components/scroll-top-button'
 import { CommandPalette } from '@/components/command-palette'
-import { BambooScrollRail } from '@/components/bamboo-scroll-rail'
+import { ScrollRail } from '@/components/scroll-rail'
 
 export default function Layout({ children }: PropsWithChildren) {
 	useCenterInit()
@@ -32,7 +32,7 @@ export default function Layout({ children }: PropsWithChildren) {
 			</main>
 
 			<CommandPalette />
-			{themeId === 'bamboo-ink' && <BambooScrollRail />}
+			{themeId === 'christmas' && <ScrollRail />}
 			{maxSM && init && <ScrollTopButton className='bg-brand/20 fixed right-6 bottom-8 z-50 shadow-md' />}
 		</>
 	)

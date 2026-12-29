@@ -22,10 +22,10 @@ export default function Card({ children, order, width, height, x, y, className }
 	const { maxSM, init } = useSize()
 	const siteContent = useConfigStore(state => state.siteContent)
 	const theme = getActiveThemeId(siteContent)
-	const bamboo = theme === 'bamboo-ink'
+	const festive = theme === 'christmas'
 	const onHome = usePathname() === '/'
-	const staged = bamboo && onHome
-	const isEmbeddedTheme = bamboo || theme === 'lotus-moonlight'
+	const staged = festive && onHome
+	const isEmbeddedTheme = festive || theme === 'lotus-moonlight'
 	const reducedMotion = useReducedMotion()
 	let [show, setShow] = useState(false)
 	if (maxSM && init) order = 0
@@ -45,9 +45,9 @@ export default function Card({ children, order, width, height, x, y, className }
 		return (
 			<motion.div
 				className={cn('card squircle', className)}
-				initial={staged ? false : { opacity: 0, scale: bamboo || reducedMotion ? 1 : 0.6, y: bamboo && !reducedMotion ? 7 : 0, left: x, top: y, width, height }}
+				initial={staged ? false : { opacity: 0, scale: festive || reducedMotion ? 1 : 0.6, y: festive && !reducedMotion ? 7 : 0, left: x, top: y, width, height }}
 				animate={{ opacity: 1, scale: 1, y: 0, left: x, top: y, width, height }}
-				transition={bamboo ? { y: { duration: 0.45, ease: 'easeOut' }, opacity: { duration: 0.35 } } : undefined}
+				transition={festive ? { y: { duration: 0.45, ease: 'easeOut' }, opacity: { duration: 0.35 } } : undefined}
 				whileHover={isEmbeddedTheme ? undefined : { scale: 1.05 }}
 				whileTap={isEmbeddedTheme ? undefined : { scale: 0.95 }}>
 				{children}

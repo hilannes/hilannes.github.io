@@ -1,50 +1,50 @@
 [
 	{
 		"slug": "digital-assistant",
-		"title": "数字化智能助手：替部门接住重复的问题",
+		"title": "数字化智能助手：产品设计与评测",
 		"date": "2026-12-28",
 		"tags": ["AI 产品", "MCP"],
-		"summary": "一个部门专属智能助手的原型：能做什么、几处关键取舍、评测结果，以及还没做到的部分。",
+		"summary": "部门专属智能助手原型的核心功能、关键设计取舍、评测结果与局限。",
 		"cover": "/images/projects/assistant.svg"
 	},
 	{
 		"slug": "sql-or-tools",
-		"title": "为什么不让大模型直接写 SQL",
+		"title": "大模型取数方案对比：生成 SQL 与调用工具",
 		"date": "2026-12-28",
 		"tags": ["AI 产品", "评测"],
-		"summary": "同一个模型，直接生成 SQL 答对 48%，改成调用封装好口径的工具后答对 97% 以上。",
+		"summary": "同一模型直接生成 SQL 的准确率为 48%，改为调用封装口径的工具后达到 97% 以上。",
 		"cover": "/images/covers/sql.svg"
 	},
 	{
 		"slug": "eval-104",
-		"title": "104 道题的评测集是怎么搭的",
+		"title": "104 题评测集的设计与使用",
 		"date": "2026-12-28",
 		"tags": ["评测"],
-		"summary": "题从哪来、分怎么打，还有两次只看抽查结果就会漏掉的退步。",
+		"summary": "题目来源与评分方法，以及抽查未能发现、全量评测才暴露的两次退步。",
 		"cover": "/images/covers/eval.svg"
 	},
 	{
 		"slug": "purchase-funnel",
-		"title": "采购到付款漏斗：先定口径，再算数",
+		"title": "采购到付款漏斗：口径定义与指标计算",
 		"date": "2026-12-28",
 		"tags": ["数据分析", "ERP"],
-		"summary": "一条需求走到哪一步了、算不算卡住，要先有明确的判定规则。用一套模拟数据走一遍。",
+		"summary": "以一套模拟数据说明采购需求的进度判定规则、转化率口径与滞留标准。",
 		"cover": "/images/covers/funnel.svg"
 	},
 	{
 		"slug": "ai-daily-rules",
-		"title": "AI 情报日报的评分和选题规则",
+		"title": "AI 情报日报的评分与选题规则",
 		"date": "2026-12-28",
 		"tags": ["AI 产品", "信息聚合"],
-		"summary": "20 多个信源里每天只留三五件事，靠的是四条打分规则和一条原则：人只调规则，不改内容。",
+		"summary": "从 20 多个信源中筛选每日重点的四项评分规则，以及人工只调规则、不改内容的原则。",
 		"cover": "/images/projects/daily.svg"
 	},
 	{
 		"slug": "competitive-analysis",
-		"title": "做一次竞品分析的步骤",
+		"title": "竞品分析的方法与步骤",
 		"date": "2026-12-28",
 		"tags": ["行业研究"],
-		"summary": "以商业遥感卫星平台为例，从划定范围、收集资料到得出判断，以及用 AI 检索时要防什么。",
+		"summary": "以商业遥感卫星平台为例，说明范围界定、资料收集与对比判断的步骤，以及使用 AI 检索的注意事项。",
 		"cover": "/images/projects/research.svg"
 	}
 ]

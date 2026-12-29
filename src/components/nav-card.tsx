@@ -14,6 +14,8 @@ import AboutFilledSVG from '@/svgs/about-filled.svg'
 import AboutOutlineSVG from '@/svgs/about-outline.svg'
 import ShareFilledSVG from '@/svgs/share-filled.svg'
 import ShareOutlineSVG from '@/svgs/share-outline.svg'
+import GameFilledSVG from '@/svgs/game-filled.svg'
+import GameOutlineSVG from '@/svgs/game-outline.svg'
 import { usePathname } from 'next/navigation'
 import clsx from 'clsx'
 import { cn } from '@/lib/utils'
@@ -22,10 +24,11 @@ import { AVATAR_URL, useConfigStore } from '@/stores/config-store'
 import cardStyles from '@/config/card-styles.json'
 
 const list = [
-	{ icon: ProjectsOutlineSVG, iconActive: ProjectsFilledSVG, label: '我的项目', href: '/projects' },
-	{ icon: ScrollOutlineSVG, iconActive: ScrollFilledSVG, label: '近期文章', href: '/blog' },
-	{ icon: ShareOutlineSVG, iconActive: ShareFilledSVG, label: '推荐分享', href: '/share' },
-	{ icon: AboutOutlineSVG, iconActive: AboutFilledSVG, label: '关于我', href: '/about' }
+	{ icon: ProjectsOutlineSVG, iconActive: ProjectsFilledSVG, label: '项目作品', href: '/projects' },
+	{ icon: ScrollOutlineSVG, iconActive: ScrollFilledSVG, label: '文章笔记', href: '/blog' },
+	{ icon: ShareOutlineSVG, iconActive: ShareFilledSVG, label: '开源工具', href: '/share' },
+	{ icon: GameOutlineSVG, iconActive: GameFilledSVG, label: '游戏经历', href: '/games' },
+	{ icon: AboutOutlineSVG, iconActive: AboutFilledSVG, label: '个人简介', href: '/about' }
 ]
 
 const extraSize = 8
@@ -68,7 +71,7 @@ export default function NavCard() {
 	}, [form, center, styles, hiCardStyles])
 
 	const size = useMemo(() => {
-		if (form === 'icons') return { width: 288, height: 64 }
+		if (form === 'icons') return { width: 340, height: 64 }
 		else return { width: styles.width, height: styles.height }
 	}, [form, styles])
 

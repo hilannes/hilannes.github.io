@@ -6,8 +6,8 @@ import { cn } from '@/lib/utils'
 import shares from './list.json'
 
 const LEVELS = [
-	{ id: 'deep', title: '深入学习或正在使用' },
-	{ id: 'light', title: '浅度了解' }
+	{ id: 'deep', title: '深入学习与使用' },
+	{ id: 'light', title: '初步了解' }
 ]
 const TAGS = [...new Set(shares.map(item => item.tag))]
 
@@ -44,7 +44,7 @@ export default function ShareList() {
 				const deep = level.id === 'deep'
 				return (
 					<section key={level.id} className='mt-10'>
-						<h2 className='flex items-baseline gap-3 text-lg font-semibold'>
+						<h2 className='section-title flex w-fit items-baseline gap-3 text-lg font-semibold'>
 							{level.title}
 							<span className='text-secondary text-sm font-normal'>{items.length} 个</span>
 						</h2>
@@ -72,7 +72,7 @@ export default function ShareList() {
 				)
 			})}
 
-			{visible.length === 0 && <p className='text-secondary mt-16 text-center text-sm'>没有匹配的项目，换个词试试</p>}
+			{visible.length === 0 && <p className='text-secondary mt-16 text-center text-sm'>没有匹配的项目</p>}
 		</div>
 	)
 }

@@ -21,7 +21,7 @@
   <!-- 第一层：客户端 -->
   <text class="s" x="16" y="22">客户端：大脑与对话</text>
   <rect class="box" x="16" y="30" width="250" height="62" rx="6"/>
-  <text class="h" x="30" y="53">同事用大白话提问</text>
+  <text class="h" x="30" y="53">同事用自然语言提问</text>
   <text class="s" x="30" y="72">演示：Claude｜评测：DeepSeek flash</text>
   <text class="s" x="30" y="86">以后：飞书（V1.5）</text>
 

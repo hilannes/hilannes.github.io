@@ -49,6 +49,7 @@ export default function CalendarCard() {
 						<li
 							key={day}
 							aria-current={isToday ? 'date' : undefined}
+							data-christmas={now.month() === 11 && day === 25 ? '' : undefined}
 							className={cn('flex items-center justify-center rounded-lg', isToday && 'bg-linear border font-medium')}>
 							{day}
 						</li>

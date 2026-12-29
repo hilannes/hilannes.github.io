@@ -1,0 +1,85 @@
+/* 滚动进度：一根糖果手杖，滑块是金色彩球 */
+.scroll-rail {
+	position: fixed;
+	right: 14px;
+	top: 50%;
+	z-index: 40;
+	transform: translateY(-50%);
+	opacity: 0.75;
+	transition: opacity 260ms ease;
+	user-select: none;
+	touch-action: none;
+}
+
+.scroll-rail:is([data-active='true'], [data-dragging='true'], :hover, :focus-within) {
+	opacity: 1;
+}
+
+.scroll-rail__track {
+	position: relative;
+	width: 28px;
+	height: 164px;
+	display: flex;
+	justify-content: center;
+	cursor: pointer;
+}
+
+.scroll-rail[data-dragging='true'] .scroll-rail__track {
+	cursor: grabbing;
+}
+
+.scroll-rail__track:focus-visible {
+	outline: none;
+}
+
+.scroll-rail__track:focus-visible .scroll-rail__stem {
+	box-shadow: 0 0 0 3px #b3242f38;
+}
+
+.scroll-rail__stem {
+	position: relative;
+	width: 7px;
+	height: 100%;
+	overflow: hidden;
+	border-radius: 9999px;
+	background: #fffdf8;
+	box-shadow:
+		0 0 0 1px #1f4a3833,
+		0 2px 6px #16372926;
+}
+
+.scroll-rail__fill {
+	position: absolute;
+	inset: 0 0 auto 0;
+	background: repeating-linear-gradient(135deg, #c42a36 0 5px, #fffdf8 5px 10px);
+}
+
+.scroll-rail__thumb {
+	position: absolute;
+	left: 50%;
+	width: 16px;
+	height: 16px;
+	border-radius: 50%;
+	background: radial-gradient(circle at 34% 28%, #fff0c0, #d9a94f 45%, #8a5d22);
+	box-shadow: 0 2px 5px #1637294d;
+	transform: translate(-50%, -50%);
+	pointer-events: none;
+	transition: scale 160ms ease;
+}
+
+.scroll-rail:is(:hover, [data-dragging='true']) .scroll-rail__thumb {
+	scale: 1.15;
+}
+
+@media (max-width: 767px) {
+	.scroll-rail {
+		display: none;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.scroll-rail,
+	.scroll-rail__thumb {
+		transition: none;
+	}
+}

@@ -24,7 +24,7 @@ export default function ShareCard() {
 
 	return (
 		<Card className='home-share' order={styles.order} width={styles.width} height={styles.height} x={x} y={y}>
-			<h2 className='text-secondary text-sm'>在学在用</h2>
+			<h2 className='text-secondary text-sm'>开源工具</h2>
 			<Link href='/share' className='mt-2 block space-y-2'>
 				<div className='flex items-center'>
 					<img src={item.logo} alt='' className='mr-3 h-12 w-12 shrink-0 rounded-xl object-contain' />

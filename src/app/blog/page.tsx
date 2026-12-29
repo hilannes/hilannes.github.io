@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { posts } from '@/lib/posts'
 import PostRow from './post-row'
 
-export const metadata: Metadata = { title: '近期文章' }
+export const metadata: Metadata = { title: '文章笔记' }
 
 const years = [...new Set(posts.map(post => post.date.slice(0, 4)))]
 

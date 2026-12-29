@@ -1,4 +1,4 @@
-export type ThemeId = 'glass-sky' | 'glass-spring' | 'lotus-moonlight' | 'monochrome-grid' | 'bamboo-ink'
+export type ThemeId = 'glass-sky' | 'glass-spring' | 'lotus-moonlight' | 'monochrome-grid' | 'christmas'
 
 export interface ThemeTokens {
 	colorBrand: string
@@ -28,11 +28,11 @@ export interface ThemePreset {
 		muted: string
 		accent: string
 		accent2: string
-		style: 'lotus' | 'monochrome' | 'bamboo' | 'glass-sky' | 'glass-spring'
+		style: 'lotus' | 'monochrome' | 'christmas' | 'glass-sky' | 'glass-spring'
 	}
 }
 
-export const DEFAULT_THEME_ID: ThemeId = 'bamboo-ink'
+export const DEFAULT_THEME_ID: ThemeId = 'christmas'
 
 export const THEME_PRESETS: ThemePreset[] = [
 	{
@@ -147,30 +147,30 @@ export const THEME_PRESETS: ThemePreset[] = [
 		}
 	},
 	{
-		id: 'bamboo-ink',
-		name: '朱竹',
-		subtitle: '朱砂画竹，白花映金，暖白宣纸衬墨色',
-		tag: '朱砂 · 描金',
-		backgroundColors: ['#f0eae6', '#d3c3c1', '#fefbf3'],
+		id: 'christmas',
+		name: '圣诞',
+		subtitle: '雪林、圣诞树和灯串，松绿与蔓越莓红',
+		tag: '冬日 · 飘雪',
+		backgroundColors: ['#d3e1dc', '#f5f1e8', '#2f6b50'],
 		tokens: {
-			colorBrand: '#9b2c25',
-			colorBrandSecondary: '#aa6f6b',
-			colorPrimary: '#362322',
-			colorSecondary: '#6f5453',
-			colorBg: '#f0eae6',
-			colorBorder: 'rgba(54, 35, 34, 0.2)',
-			colorCard: 'rgba(251, 247, 244, 0.9)',
-			colorArticle: 'rgba(251, 249, 246, 0.96)'
+			colorBrand: '#b3242f',
+			colorBrandSecondary: '#2f6b50',
+			colorPrimary: '#21302a',
+			colorSecondary: '#53635c',
+			colorBg: '#eef0e9',
+			colorBorder: 'rgba(31, 74, 56, 0.18)',
+			colorCard: 'rgba(255, 253, 248, 0.94)',
+			colorArticle: 'rgba(255, 253, 249, 0.98)'
 		},
 		preview: {
-			bg: '#f0eae6',
-			card: 'rgba(253, 250, 240, 0.88)',
-			border: 'rgba(54, 35, 34, 0.24)',
-			text: '#362322',
-			muted: '#6f5453',
-			accent: '#9b2c25',
-			accent2: '#aa6f6b',
-			style: 'bamboo'
+			bg: '#e6ece5',
+			card: '#fffdf8',
+			border: 'rgba(31, 74, 56, 0.24)',
+			text: '#21302a',
+			muted: '#53635c',
+			accent: '#b3242f',
+			accent2: '#2f6b50',
+			style: 'christmas'
 		}
 	}
 ]

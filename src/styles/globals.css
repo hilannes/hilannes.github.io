@@ -2,7 +2,7 @@
 @import 'katex/dist/katex.min.css';
 @import './themes/lotus-moonlight.css';
 @import './themes/monochrome-grid.css';
-@import './themes/bamboo-ink.css';
+@import './themes/christmas.css';
 @import './article.css';
 
 @plugin 'tailwindcss-animate';
