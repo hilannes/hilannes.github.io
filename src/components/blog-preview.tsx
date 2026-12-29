@@ -33,7 +33,7 @@ function calcReadingStats(markdown: string) {
 
 export function BlogPreview({ post, markdown, prev, next }: BlogPreviewProps) {
 	const { title, tags, summary, cover } = post
-	const date = post.date.replace(/^(\d+)-0?(\d+)-0?(\d+)$/, '$1年 $2月 $3日')
+	const date = post.date.replace(/^(\d+)-0?(\d+)$/, '$1 年 $2 月')
 	const { maxSM: isMobile } = useSize()
 	const { content, toc, loading } = useMarkdownRender(markdown)
 	const proseRef = useRef<HTMLDivElement>(null)

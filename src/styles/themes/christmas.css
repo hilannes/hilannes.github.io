@@ -180,6 +180,13 @@ html[data-theme='christmas'] .section-title {
 	box-shadow: 0 3px 10px -4px #1637293b;
 }
 
+html[data-theme='christmas'] .section-note {
+	width: fit-content;
+	padding: 4px 12px;
+	border-radius: 8px;
+	background: #fffdf8d9;
+}
+
 /* 筛选按钮 */
 html[data-theme='christmas'] .filter-pill {
 	border-radius: 9999px !important;

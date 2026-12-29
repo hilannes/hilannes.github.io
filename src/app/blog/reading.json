@@ -1,0 +1,73 @@
+[
+	{
+		"topic": "人才与组织",
+		"items": [
+			{
+				"title": "人工智能时代构建专业能力：下一代由谁培养？",
+				"publisher": "麦肯锡",
+				"date": "2026.07",
+				"text": "AI 接手入门工作之后，企业该怎样设计新人的岗位、学习和辅导。",
+				"url": "https://www.mckinsey.com/capabilities/people-and-organizational-performance/our-insights/building-expertise-in-the-age-of-ai-who-trains-the-next-generation"
+			},
+			{
+				"title": "2026 年名校生求职招聘洞察",
+				"publisher": "脉脉高聘",
+				"date": "2026.07",
+				"text": "校招岗位的数量、城市分布和能力要求，了解市场时可以先看这份。",
+				"url": "https://tech.ifeng.com/c/8uR3KptVspL"
+			},
+			{
+				"title": "2026 中国企业 AI 组织转型能力报告",
+				"publisher": "Moka",
+				"date": "2026.09",
+				"text": "从人力资源的角度看 AI 转型，调研了 357 家中国企业的岗位、绩效和组织变化。",
+				"url": "https://m.sohu.com/a/1076364735_114774"
+			}
+		]
+	},
+	{
+		"topic": "企业 AI 落地",
+		"items": [
+			{
+				"title": "跨越 AI 价值鸿沟",
+				"publisher": "罗兰贝格",
+				"date": "2026.03",
+				"text": "203 位高管的调研，解释为什么上线很快、回报很慢，以及做得好的企业有什么不同。",
+				"url": "https://www.rolandberger.com/zh/Insights/Publications/Profitless-prosperity-in-AI.html"
+			},
+			{
+				"title": "全球人工智能效能研究中国报告",
+				"publisher": "普华永道",
+				"date": "2026.06",
+				"text": "把中国企业放在全球样本里比较，长处在应用推广，短板在价值追踪和治理。",
+				"url": "https://www.pwccn.com/zh/research-and-insights/ai-performance-china-report-jun2026.html"
+			},
+			{
+				"title": "Global AI Pulse",
+				"publisher": "毕马威",
+				"date": "2026.09",
+				"text": "每季度更新的全球高管调研，第三季度关注问责、供应商依赖和成本核算。",
+				"url": "https://kpmg.com/xx/en/our-insights/ai-and-technology/ai-pulse.html"
+			}
+		]
+	},
+	{
+		"topic": "消费与趋势",
+		"items": [
+			{
+				"title": "走向 Agentic Commerce",
+				"publisher": "益普索",
+				"date": "2026.10",
+				"text": "AI 代替人找商品、比价格之后，消费者、平台和品牌的分工会怎样变化。",
+				"url": "https://www.ipsos.com/sites/default/files/ct/publication/documents/2026-11/%E8%B5%B0%E5%90%91Agentic%20Commerce_1022.pdf"
+			},
+			{
+				"title": "2027 年十大战略技术趋势",
+				"publisher": "Gartner",
+				"date": "2026.10",
+				"text": "面向技术管理者的年度清单，适合用来快速了解企业会关注哪些方向。",
+				"url": "https://www.gartner.com/en/documents/8702525"
+			}
+		]
+	}
+]

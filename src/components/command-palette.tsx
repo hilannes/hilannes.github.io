@@ -32,9 +32,9 @@ type CommandItem =
 const NAV_COMMANDS: Extract<CommandItem, { type: 'nav' }>[] = [
 	{ id: 'nav-home', type: 'nav', label: '首页', href: '/', keywords: 'home index', icon: Home },
 	{ id: 'nav-projects', type: 'nav', label: '项目作品', subtitle: '主要项目与协作项目', href: '/projects', keywords: 'projects 作品', icon: FolderGit2 },
-	{ id: 'nav-blog', type: 'nav', label: '文章笔记', subtitle: '项目复盘与方法总结', href: '/blog', keywords: 'blog posts 博客', icon: BookOpen },
+	{ id: 'nav-blog', type: 'nav', label: '文章笔记', subtitle: '阅读笔记、推荐阅读与项目复盘', href: '/blog', keywords: 'blog posts 博客', icon: BookOpen },
 	{ id: 'nav-share', type: 'nav', label: '开源工具', subtitle: 'GitHub 开源项目清单', href: '/share', keywords: 'share github 工具', icon: Share2 },
-	{ id: 'nav-games', type: 'nav', label: '游戏经历', subtitle: '游玩记录与时长', href: '/games', keywords: 'games', icon: Gamepad2 },
+	{ id: 'nav-games', type: 'nav', label: '游戏经历', subtitle: '喜爱的游戏与通关记录', href: '/games', keywords: 'games', icon: Gamepad2 },
 	{ id: 'nav-about', type: 'nav', label: '个人简介', href: '/about', keywords: 'about me', icon: User }
 ]
 

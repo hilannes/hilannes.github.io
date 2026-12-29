@@ -5,7 +5,7 @@ import ShortLineSVG from '@/svgs/short-line.svg'
 export default function PostRow({ post }: { post: Post }) {
 	return (
 		<Link href={`/blog/${post.slug}`} className='group flex items-start gap-3 py-3.5'>
-			<span className='text-secondary w-[44px] shrink-0 text-sm leading-6 font-medium'>{post.date.slice(5)}</span>
+			<span className='text-secondary w-[60px] shrink-0 text-sm leading-6 font-medium tabular-nums'>{post.date.replace('-', '.')}</span>
 			<span className='relative mt-2 flex h-2 w-2 shrink-0 items-center justify-center'>
 				<span className='bg-secondary group-hover:bg-brand h-[5px] w-[5px] rounded-full transition-all group-hover:h-4' />
 				<ShortLineSVG className='absolute bottom-4' />

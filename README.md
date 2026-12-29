@@ -8,7 +8,8 @@
 |---|---|
 | 站名、简介、GitHub 链接、主题 | `src/config/site-content.json` |
 | 项目作品 | `src/app/projects/list.json`，配图在 `public/images/projects/` |
-| 文章笔记 | `public/blogs/<文章名>/index.md`，并在 `public/blogs/index.json` 加一条 |
+| 文章笔记 | `public/blogs/<文章名>/index.md`，并在 `public/blogs/index.json` 加一条，`category` 填“阅读笔记”或“项目复盘” |
+| 推荐阅读 | `src/app/blog/reading.json` |
 | 开源工具 | `src/app/share/list.json`，`level` 填 `deep` 或 `light` |
 | 游戏经历 | `src/app/games/list.json`，`hours` 留空表示没有时长记录；`cover` 是 Steam 官方宣传图的地址，打不开时显示 `fallback` 插画 |
 | 个人简介 | `src/app/about/about.json` |

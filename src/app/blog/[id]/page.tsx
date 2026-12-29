@@ -2,7 +2,7 @@ import { readFile } from 'node:fs/promises'
 import path from 'node:path'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import { getPost, posts } from '@/lib/posts'
+import { allPosts, getPost, posts } from '@/lib/posts'
 import { BlogPreview } from '@/components/blog-preview'
 
 type Props = { params: Promise<{ id: string }> }
@@ -10,7 +10,7 @@ type Props = { params: Promise<{ id: string }> }
 export const dynamicParams = false
 
 export function generateStaticParams() {
-	return posts.map(post => ({ id: post.slug }))
+	return allPosts.map(post => ({ id: post.slug }))
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -24,5 +24,6 @@ export default async function Page({ params }: Props) {
 
 	const markdown = await readFile(path.join(process.cwd(), 'public/blogs', post.slug, 'index.md'), 'utf-8')
 	const at = posts.indexOf(post)
-	return <BlogPreview post={post} markdown={markdown} prev={posts[at - 1]} next={posts[at + 1]} />
+	const listed = at >= 0
+	return <BlogPreview post={post} markdown={markdown} prev={listed ? posts[at - 1] : undefined} next={listed ? posts[at + 1] : undefined} />
 }

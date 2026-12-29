@@ -50,7 +50,7 @@ export default function Page() {
 							<a href='https://github.com/YYsuni/2025-blog-public' target='_blank' rel='noreferrer' className='text-brand underline underline-offset-2'>
 								2025-blog-public
 							</a>
-							，原作者 YYsuni，MIT 许可。文章由我和 AI 协作整理。按 Ctrl + K 可以搜索全站。
+							，原作者 YYsuni，MIT 许可。文章由我和 AI 协作整理，标注的时间是对应工作或资料收集的月份。按 Ctrl + K 可以搜索全站。
 						</p>
 						<Link href='/projects' className='brand-btn mt-4 inline-flex px-4 py-2 text-[13px]'>
 							查看项目作品

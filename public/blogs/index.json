@@ -1,50 +1,76 @@
 [
 	{
+		"slug": "agentic-commerce",
+		"title": "智能体购物对电商的影响",
+		"date": "2026-11",
+		"category": "阅读笔记",
+		"tags": ["消费", "电商"],
+		"summary": "益普索报告摘读：哪些购物会先交给 AI，商家的竞争重心会移到哪里。",
+		"cover": "/images/covers/agentic.svg"
+	},
+	{
+		"slug": "early-career-ai",
+		"title": "AI 时代，新人如何积累经验",
+		"date": "2026-07",
+		"category": "阅读笔记",
+		"tags": ["求职", "人才培养"],
+		"summary": "麦肯锡与脉脉两份材料对读：入门工作的变化、一种有效的学习方法和国内校招数据。",
+		"cover": "/images/covers/early-career.svg"
+	},
+	{
+		"slug": "ai-value-gap",
+		"title": "企业 AI 投入为何难见财务回报",
+		"date": "2026-10",
+		"category": "阅读笔记",
+		"tags": ["企业数字化", "AI 落地"],
+		"summary": "罗兰贝格调研摘读：上线速度相近的企业，差距出现在上线之后。",
+		"cover": "/images/covers/ai-value.svg"
+	},
+	{
 		"slug": "digital-assistant",
 		"title": "数字化智能助手：产品设计与评测",
-		"date": "2026-12-28",
+		"date": "2026-12",
+		"category": "项目复盘",
 		"tags": ["AI 产品", "MCP"],
 		"summary": "部门专属智能助手原型的核心功能、关键设计取舍、评测结果与局限。",
 		"cover": "/images/projects/assistant.svg"
 	},
 	{
-		"slug": "sql-or-tools",
-		"title": "大模型取数方案对比：生成 SQL 与调用工具",
-		"date": "2026-12-28",
-		"tags": ["AI 产品", "评测"],
-		"summary": "同一模型直接生成 SQL 的准确率为 48%，改为调用封装口径的工具后达到 97% 以上。",
-		"cover": "/images/covers/sql.svg"
-	},
-	{
-		"slug": "eval-104",
-		"title": "104 题评测集的设计与使用",
-		"date": "2026-12-28",
-		"tags": ["评测"],
-		"summary": "题目来源与评分方法，以及抽查未能发现、全量评测才暴露的两次退步。",
-		"cover": "/images/covers/eval.svg"
-	},
-	{
 		"slug": "purchase-funnel",
 		"title": "采购到付款漏斗：口径定义与指标计算",
-		"date": "2026-12-28",
+		"date": "2026-11",
+		"category": "项目复盘",
 		"tags": ["数据分析", "ERP"],
 		"summary": "以一套模拟数据说明采购需求的进度判定规则、转化率口径与滞留标准。",
 		"cover": "/images/covers/funnel.svg"
 	},
 	{
-		"slug": "ai-daily-rules",
-		"title": "AI 情报日报的评分与选题规则",
-		"date": "2026-12-28",
-		"tags": ["AI 产品", "信息聚合"],
-		"summary": "从 20 多个信源中筛选每日重点的四项评分规则，以及人工只调规则、不改内容的原则。",
-		"cover": "/images/projects/daily.svg"
-	},
-	{
 		"slug": "competitive-analysis",
 		"title": "竞品分析的方法与步骤",
-		"date": "2026-12-28",
+		"date": "2026-08",
+		"category": "项目复盘",
 		"tags": ["行业研究"],
 		"summary": "以商业遥感卫星平台为例，说明范围界定、资料收集与对比判断的步骤，以及使用 AI 检索的注意事项。",
 		"cover": "/images/projects/research.svg"
+	},
+	{
+		"slug": "sql-or-tools",
+		"title": "大模型取数方案对比：生成 SQL 与调用工具",
+		"date": "2026-12",
+		"category": "项目复盘",
+		"tags": ["AI 产品", "评测"],
+		"summary": "同一模型直接生成 SQL 的准确率为 48%，改为调用封装口径的工具后达到 97% 以上。",
+		"cover": "/images/covers/sql.svg",
+		"unlisted": true
+	},
+	{
+		"slug": "eval-104",
+		"title": "104 题评测集的设计与使用",
+		"date": "2026-12",
+		"category": "项目复盘",
+		"tags": ["评测"],
+		"summary": "题目来源与评分方法，以及抽查未能发现、全量评测才暴露的两次退步。",
+		"cover": "/images/covers/eval.svg",
+		"unlisted": true
 	}
 ]
