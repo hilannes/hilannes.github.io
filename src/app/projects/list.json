@@ -37,11 +37,13 @@
 		},
 		{
 			"name": "AI 情报日报",
-			"period": "2026.06",
-			"role": "产品设计与原型开发",
-			"description": "参考开源项目 Horizon 的思路，从 7 个 RSS 源、Hacker News 和 Dev.to 抓取 24 小时内的 AI 资讯，去重筛选后由大模型从相关性、重要性、新颖性和可行动性四个方面评分，生成中文日报。",
+			"period": "2026.12",
+			"role": "方法论实现",
+			"description": "对李自然《AI资讯速览》公开方法论的一次实现，工程思路参考开源项目 Horizon。从 23 个英文信源抓取资讯，按多源验证、社区热度、来源权威度和时效评分，再由大模型选题成稿，每条附原文链接。人只调整规则，不修改单篇内容。",
 			"image": "/images/projects/daily.svg",
-			"tags": ["信息聚合", "AI 应用"]
+			"tags": ["信息聚合", "评分规则"],
+			"demo": "https://hilannes.github.io/ai-daily-digest/",
+			"github": "https://github.com/hilannes/ai-daily-digest"
 		}
 	],
 	"joined": [
