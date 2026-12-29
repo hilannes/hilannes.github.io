@@ -14,8 +14,11 @@ type Project = {
 	tags: string[]
 	facts?: { value: string; label: string }[]
 	article?: string
+	demo?: string
 	github?: string
 }
+
+const LINK = 'hover:border-brand/40 bg-card rounded-lg border px-3.5 py-1.5 text-sm font-medium transition-colors'
 
 const [featured, ...others] = projects.main as Project[]
 
@@ -75,16 +78,21 @@ function ProjectCard({ project, featured = false }: { project: Project; featured
 
 				<Tags tags={project.tags} />
 
-				{(project.article || project.github) && (
-					<div className='mt-auto flex gap-3 pt-5'>
+				{(project.article || project.demo || project.github) && (
+					<div className='mt-auto flex flex-wrap gap-3 pt-5'>
 						{project.article && (
-							<Link href={project.article} className={featured ? 'brand-btn px-4 py-2 text-sm' : 'hover:border-brand/40 bg-card rounded-lg border px-3.5 py-1.5 text-sm font-medium transition-colors'}>
+							<Link href={project.article} className={featured ? 'brand-btn px-4 py-2 text-sm' : LINK}>
 								{featured ? '项目详情' : '阅读全文'}
 							</Link>
 						)}
+						{project.demo && (
+							<a href={project.demo} target='_blank' rel='noreferrer' className={LINK}>
+								在线演示
+							</a>
+						)}
 						{project.github && (
-							<a href={project.github} target='_blank' rel='noreferrer' className='hover:border-brand/40 bg-card rounded-xl border px-4 py-2 text-sm font-medium transition-colors'>
-								GitHub 仓库
+							<a href={project.github} target='_blank' rel='noreferrer' className={featured ? 'hover:border-brand/40 bg-card rounded-xl border px-4 py-2 text-sm font-medium transition-colors' : LINK}>
+								{featured ? 'GitHub 仓库' : 'GitHub'}
 							</a>
 						)}
 					</div>

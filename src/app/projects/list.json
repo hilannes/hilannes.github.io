@@ -17,11 +17,14 @@
 		},
 		{
 			"name": "教务协同管理系统",
-			"period": "2026",
+			"period": "2025.12 – 2026.03",
 			"role": "产品设计",
-			"description": "基于开源框架 RuoYi 二次开发，面向教务部门的材料申报、用印、会议与归档。梳理各角色的协作关系，设计统一入口、状态流转与角色权限，让材料从提交、审核、退回补交到归档全程可查。",
+			"description": "学校教务部门向各学院收申报材料，难点是不知道谁没交、退回说不清、事后找不到。我负责产品设计，梳理流程，设计统一入口、状态流转和角色权限，系统已上线并投入使用。另做了一个数据虚构的演示版，可以在网页上走完从催交到归档的八步。",
 			"image": "/images/projects/workflow.svg",
-			"tags": ["流程线上化", "角色权限", "状态流转"]
+			"tags": ["流程设计", "角色权限", "状态流转"],
+			"article": "/blog/edu-materials",
+			"demo": "https://hilannes.github.io/edu-collaboration-demo/",
+			"github": "https://github.com/hilannes/edu-collaboration-demo"
 		},
 		{
 			"name": "遥感卫星平台竞品分析",

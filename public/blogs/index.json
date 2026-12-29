@@ -27,6 +27,15 @@
 		"cover": "/images/covers/ai-value.svg"
 	},
 	{
+		"slug": "edu-materials",
+		"title": "从收材料说起：教务协同管理系统的取舍",
+		"date": "2026-12",
+		"category": "项目复盘",
+		"tags": ["产品设计", "流程设计"],
+		"summary": "谁没交、哪里要改、事后去哪找。一条材料申报流程的设计，以及演示版为什么只改两处。",
+		"cover": "/blogs/edu-materials/missing.webp"
+	},
+	{
 		"slug": "digital-assistant",
 		"title": "数字化智能助手：产品设计与评测",
 		"date": "2026-12",
