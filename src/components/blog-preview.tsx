@@ -38,16 +38,16 @@ export function BlogPreview({ post, markdown, prev, next }: BlogPreviewProps) {
 	const { content, toc, loading } = useMarkdownRender(markdown)
 	const proseRef = useRef<HTMLDivElement>(null)
 	const { siteContent } = useConfigStore()
-	const isChristmas = getActiveThemeId(siteContent) === 'christmas'
+	const isWinter = getActiveThemeId(siteContent) === 'warm-winter'
 	const summaryInContent = siteContent.summaryInContent ?? false
 	const [progress, setProgress] = useState(0)
 
-	useReadingFocus(proseRef, isChristmas && !loading, content)
+	useReadingFocus(proseRef, isWinter && !loading, content)
 
 	const stats = useMemo(() => calcReadingStats(markdown), [markdown])
 
 	useEffect(() => {
-		if (isChristmas) return
+		if (isWinter) return
 		let rafId = 0
 		const updateProgress = () => {
 			if (rafId) return
@@ -64,7 +64,7 @@ export function BlogPreview({ post, markdown, prev, next }: BlogPreviewProps) {
 			if (rafId) window.cancelAnimationFrame(rafId)
 			window.removeEventListener('scroll', updateProgress)
 		}
-	}, [isChristmas])
+	}, [isWinter])
 
 	if (loading) {
 		return null
@@ -72,8 +72,8 @@ export function BlogPreview({ post, markdown, prev, next }: BlogPreviewProps) {
 
 	return (
 		<>
-			{/* Subtle reading progress bar (hidden in the christmas theme where ScrollRail replaces it) */}
-			{!isChristmas && (
+			{/* Subtle reading progress bar (hidden in the warm-winter theme where ScrollRail replaces it) */}
+			{!isWinter && (
 				<div className='pointer-events-none fixed inset-x-0 top-0 z-50 h-[2.5px] bg-transparent'>
 					<div
 						className='bg-brand h-full origin-left transition-transform duration-75'
@@ -109,7 +109,7 @@ export function BlogPreview({ post, markdown, prev, next }: BlogPreviewProps) {
 
 						{summary && summaryInContent && <div className='text-secondary mt-6 cursor-text text-center text-sm'>“{summary}”</div>}
 
-						<div ref={proseRef} data-reading-focus={isChristmas ? 'true' : undefined} className='prose mt-6 max-w-none cursor-text'>
+						<div ref={proseRef} data-reading-focus={isWinter ? 'true' : undefined} className='prose mt-6 max-w-none cursor-text'>
 							{content}
 						</div>
 

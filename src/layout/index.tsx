@@ -32,7 +32,7 @@ export default function Layout({ children }: PropsWithChildren) {
 			</main>
 
 			<CommandPalette />
-			{themeId === 'christmas' && <ScrollRail />}
+			{themeId === 'warm-winter' && <ScrollRail />}
 			{maxSM && init && <ScrollTopButton className='bg-brand/20 fixed right-6 bottom-8 z-50 shadow-md' />}
 		</>
 	)

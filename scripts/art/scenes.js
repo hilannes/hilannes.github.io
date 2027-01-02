@@ -1,149 +1,166 @@
-import { bauble, bough, conifer, glow, seeded, star } from './paint.js'
+import { conifer, drawLimbs, glow, grow, leaf, persimmon, seeded, stitch } from './paint.js'
 import { games } from './games.js'
 
-// 右侧的大圣诞树。透明底，叠在页面背景上。
-function tree(ctx, W, H) {
-	const r = seeded(25)
-	const cx = 830
-	const top = 170
-	const base = 1690
-	const shade = ctx.createRadialGradient(cx, base + 10, 40, cx, base + 10, 640)
-	shade.addColorStop(0, '#2c4a3c66')
-	shade.addColorStop(1, '#2c4a3c00')
+// 一圈下地影
+function ground(ctx, x, y, radius, color, squash = 0.16) {
 	ctx.save()
-	ctx.scale(1, 0.16)
-	ctx.translate(0, (base + 10) * (1 / 0.16 - 1))
+	ctx.translate(x, y)
+	ctx.scale(1, squash)
+	const shade = ctx.createRadialGradient(0, 0, radius * 0.06, 0, 0, radius)
+	shade.addColorStop(0, color + '66')
+	shade.addColorStop(1, color + '00')
 	ctx.fillStyle = shade
-	ctx.fillRect(0, base - 700, W, 1400)
+	ctx.beginPath()
+	ctx.arc(0, 0, radius, 0, Math.PI * 2)
+	ctx.fill()
 	ctx.restore()
-	const trunk = ctx.createLinearGradient(cx - 40, 0, cx + 40, 0)
-	trunk.addColorStop(0, '#6b4a33')
-	trunk.addColorStop(1, '#3a2619')
-	ctx.fillStyle = trunk
-	ctx.fillRect(cx - 34, base - 150, 68, 160)
-
-	const tips = []
-	// 先补一截直立的树梢，免得顶部几层脱开
-	for (let k = 0; k < 7; k++) {
-		for (const u of [-1, 1, 0]) bough(ctx, r, cx, top + 20 + k * 22, cx + u * (16 + k * 9), top + 62 + k * 30, { size: 11, snow: 0.05, spread: 0.3, sag: 0.05 })
-	}
-	const layers = 17
-	for (let i = layers; i >= 0; i--) {
-		const t = i / layers
-		const y = top + 40 + (base - top - 210) * t ** 1.08
-		const half = 40 + 560 * t ** 0.9
-		const drop = 56 + 130 * t
-		const spokes = 4 + Math.round(7 * t)
-		const order = Array.from({ length: spokes }, (_, k) => (spokes === 1 ? 0 : -1 + (2 * k) / (spokes - 1))).sort((a, b) => Math.abs(b) - Math.abs(a))
-		for (const u of order) {
-			const x1 = cx + u * half * (0.93 + r() * 0.12)
-			const y1 = y + drop * (1.05 - 0.42 * u * u) + (r() - 0.5) * 20
-			bough(ctx, r, cx + u * half * 0.12, y - drop * 0.25, x1, y1, { size: 11 + 8 * t, snow: 0.015 + 0.04 * Math.abs(u), spread: 0.3, sag: 0.07 })
-			tips.push([x1, y1, t, u])
-		}
-	}
-
-	// 灯串绕着树身下垂
-	for (let i = 1; i <= 6; i++) {
-		const t = i / 6.4
-		const y = top + 70 + (base - top - 240) * t
-		const half = 30 + 520 * t
-		const dots = 6 + i * 3
-		for (let k = 0; k <= dots; k++) {
-			const u = -1 + (2 * k) / dots
-			glow(ctx, cx + u * half * 0.96, y + (1 - u * u) * (46 + 46 * t) + u * 24 * t, 24 + r() * 12, k % 3 === 1 ? '#ffb27a' : '#ffd98a', 0.95)
-		}
-	}
-	// 枝梢积雪
-	for (const [x, y, t] of tips) {
-		for (let k = 0; k < 9; k++) {
-			const a = -Math.PI / 2 + (r() - 0.5) * 2.4
-			const d = r() * (16 + 22 * t)
-			ctx.globalAlpha = 0.5 + r() * 0.45
-			ctx.fillStyle = '#ffffff'
-			ctx.beginPath()
-			ctx.ellipse(x + (cx - x) * 0.07 + Math.cos(a) * d, y - 12 - 10 * t + Math.sin(a) * d * 0.4, 5 + r() * (5 + 5 * t), 2.4 + r() * 2.4, (x - cx) / 900, 0, Math.PI * 2)
-			ctx.fill()
-		}
-	}
-	ctx.globalAlpha = 1
-	const kinds = ['red', 'gold', 'red', 'pearl', 'red', 'gold', 'green']
-	const placed = []
-	let n = 0
-	for (const [x, y, t, u] of tips.reverse()) {
-		const radius = 15 + 17 * t
-		if (t < 0.12 || t > 0.95 || r() < 0.16) continue
-		const px = x + (u < 0 ? 12 : -12)
-		const py = y + radius * 0.9
-		if (placed.some(([a, b]) => Math.hypot(a - px, b - py) < 92 + 44 * t)) continue
-		placed.push([px, py])
-		bauble(ctx, px, py, radius, kinds[n++ % kinds.length], radius * 0.4)
-	}
-	glow(ctx, cx, top - 6, 190, '#ffe3a0', 0.75)
-	star(ctx, cx, top - 6, 74, 5, 0.45)
 }
 
-// 页面底部的雪林：三层冷杉由远到近，前面是雪坡。
-function forest(ctx, W, H) {
-	const r = seeded(7)
+// 树脚拱起的一圈积雪
+function mound(ctx, x, y, width, height, fade) {
+	const snow = ctx.createLinearGradient(0, y - height, 0, y + height * 0.5)
+	snow.addColorStop(0, '#ffffff')
+	snow.addColorStop(0.55, fade)
+	snow.addColorStop(1, fade + '00')
+	ctx.fillStyle = snow
+	ctx.beginPath()
+	ctx.moveTo(x - width, y + height * 0.5)
+	ctx.bezierCurveTo(x - width * 0.55, y + height * 0.3, x - width * 0.34, y - height * 0.86, x - width * 0.04, y - height)
+	ctx.bezierCurveTo(x + width * 0.3, y - height * 1.04, x + width * 0.5, y + height * 0.26, x + width, y + height * 0.5)
+	ctx.closePath()
+	ctx.fill()
+}
+
+// 枝头挂果，彼此隔开一点距离。
+function hang(ctx, r, tree, { size, gap, chance = 0.8, min = 2, top = -Infinity }) {
+	const spots = []
+	for (const { points, depth } of tree.limbs) if (depth >= min) for (let i = 2; i < points.length; i += 2) spots.push(points[i])
+	const placed = []
+	for (const [x, y, w] of spots.sort(() => r() - 0.5)) {
+		if (y < top || r() > chance) continue
+		const radius = size[0] + r() * (size[1] - size[0])
+		const drop = radius * (1.15 + r() * 0.5)
+		if (placed.some(([a, b]) => Math.hypot(a - x, b - y - drop) < gap * (0.8 + r() * 0.5))) continue
+		placed.push([x, y + drop])
+		ctx.strokeStyle = '#4b3324'
+		ctx.lineWidth = Math.max(1, radius * 0.11)
+		ctx.beginPath()
+		ctx.moveTo(x, y + w * 0.3)
+		ctx.lineTo(x, y + drop - radius * 0.7)
+		ctx.stroke()
+		persimmon(ctx, x, y + drop, radius, { cap: r() < 0.5, turn: (r() - 0.5) * 0.3 })
+	}
+}
+
+// 页面两侧的柿子树。透明底，叠在页面背景上。
+function tree(ctx, W) {
+	const r = seeded(31)
+	const x = 800
+	const base = 1735
+	ground(ctx, x, base + 8, 560, '#8a6750')
+	const shape = grow(
+		r,
+		x,
+		base,
+		-Math.PI / 2 - 0.06,
+		[
+			{ length: 690, width: 84, kids: 7, open: 1.12 },
+			{ length: 540, width: 36, kids: 5, open: 0.72 },
+			{ length: 290, width: 16, kids: 4, open: 0.7 },
+			{ length: 150, width: 7.5, kids: 3, open: 0.66 },
+			{ length: 76, width: 3.6 }
+		],
+		{ wander: 0.15, lift: 0.018 }
+	)
+	ctx.save()
+	ctx.beginPath()
+	ctx.rect(0, 0, W, base)
+	ctx.clip()
+	drawLimbs(ctx, r, shape, { snow: 0.82 })
+	ctx.restore()
+	for (const [lx, ly, a] of shape.tips) if (r() < 0.07) leaf(ctx, lx, ly, a + 1.1 + r() * 0.6, 34 + r() * 16)
+	hang(ctx, r, shape, { size: [21, 31], gap: 96, chance: 0.5 })
+	mound(ctx, x + 6, base + 10, 320, 54, '#fdf7ee')
+}
+
+const BARE = [
+	{ length: 120, width: 9, kids: 6, open: 0.72 },
+	{ length: 84, width: 4, kids: 4, open: 0.62 },
+	{ length: 44, width: 2, kids: 3, open: 0.6 },
+	{ length: 22, width: 1 }
+]
+const scaled = k => BARE.map(level => ({ ...level, length: level.length * k, width: level.width * k }))
+
+// 页面底部的雪坡：三层缓坡由远到近，坡上是落了叶的树。
+function hills(ctx, W, H) {
+	const r = seeded(9)
 	const rows = [
-		{ base: 0.6, tall: [170, 300], gap: 46, fill: '#d3dfd9', snow: 0 },
-		{ base: 0.72, tall: [200, 390], gap: 74, fill: '#b2c7bd', snow: 0.35 },
-		{ base: 0.86, tall: [150, 330], gap: 128, fill: '#86a497', snow: 0.6 }
+		{ base: 0.5, size: [0.62, 0.95], gap: 92, wood: '#dccabd', snow: ['#f2e8e2', '#f6ede4'] },
+		{ base: 0.66, size: [0.9, 1.4], gap: 168, wood: '#c9b09d', snow: ['#f7efe8', '#faf3ea'] },
+		{ base: 0.84, size: [1.1, 1.75], gap: 330, wood: '#ad8f7a', snow: ['#ffffff', '#fbf4ea'] }
 	]
-	const hill = (y, amp, phase, a, b) => {
-		const g = ctx.createLinearGradient(0, H * y - amp, 0, H)
-		g.addColorStop(0, a)
-		g.addColorStop(1, b)
+	const line = (x, row, i) => H * row.base + Math.sin(x / 330 + i * 1.9) * 22 + Math.sin(x / 138 + i * 3.8) * 6
+	rows.forEach((row, i) => {
+		for (let x = -30; x < W + 60; x += row.gap * (0.55 + r() * 0.9)) {
+			const edge = Math.abs(x / W - 0.5) * 2 // 两边高，中间低，给正文让位
+			const k = (row.size[0] + (row.size[1] - row.size[0]) * r()) * (0.55 + 0.6 * edge)
+			if (i === 2 && edge < 0.3) continue
+			drawLimbs(ctx, r, grow(r, x, line(x, row, i) + 12, -Math.PI / 2 + (r() - 0.5) * 0.1, scaled(k), { wander: 0.14, lift: 0.01 }), { dark: row.wood, light: null, min: 0.7 })
+		}
+		const g = ctx.createLinearGradient(0, H * row.base - 26, 0, H)
+		g.addColorStop(0, row.snow[0])
+		g.addColorStop(1, row.snow[1])
 		ctx.fillStyle = g
 		ctx.beginPath()
 		ctx.moveTo(0, H)
-		for (let x = 0; x <= W; x += 12) ctx.lineTo(x, H * y + Math.sin(x / 330 + phase) * amp + Math.sin(x / 138 + phase * 2) * amp * 0.25)
+		for (let x = 0; x <= W; x += 12) ctx.lineTo(x, line(x, row, i))
 		ctx.lineTo(W, H)
 		ctx.fill()
-	}
-	rows.forEach((row, i) => {
-		for (let x = -40; x < W + 60; x += row.gap * (0.6 + r() * 0.8)) {
-			const edge = Math.abs(x / W - 0.5) * 2 // 两边高，中间低，给正文让位
-			const tall = (row.tall[0] + (row.tall[1] - row.tall[0]) * r()) * (0.5 + 0.7 * edge)
-			conifer(ctx, r, x, H * row.base + Math.sin(x / 330 + i * 1.9) * 20 + 14, tall, row.fill, row.snow)
+		// 坡面上淡淡的雾蓝雪影
+		ctx.globalAlpha = 0.3
+		for (let k = 0; k < 7; k++) {
+			const sx = r() * W
+			const sy = line(sx, row, i) + 34 + r() * 46
+			const g2 = ctx.createRadialGradient(0, 0, 0, 0, 0, 1)
+			g2.addColorStop(0, '#c9d6de')
+			g2.addColorStop(1, '#c9d6de00')
+			ctx.save()
+			ctx.translate(sx, sy)
+			ctx.scale(150 + r() * 170, 11 + r() * 9)
+			ctx.fillStyle = g2
+			ctx.beginPath()
+			ctx.arc(0, 0, 1, 0, Math.PI * 2)
+			ctx.fill()
+			ctx.restore()
 		}
-		hill(row.base, 20, i * 1.9, ['#eef3f0', '#f4f7f4', '#ffffff'][i], ['#e4ece8', '#eaf0ec', '#f1f4f0'][i])
+		ctx.globalAlpha = 1
 	})
 }
 
-// 首页的横幅：雪夜小镇。
+// 首页的横幅：冬日黄昏，亮着灯的小村。
 function village(ctx, W, H) {
 	const r = seeded(12)
 	const sky = ctx.createLinearGradient(0, 0, 0, H)
-	sky.addColorStop(0, '#102f33')
-	sky.addColorStop(0.42, '#2a5a58')
-	sky.addColorStop(0.6, '#c9b48c')
-	sky.addColorStop(0.72, '#f4cf98')
+	sky.addColorStop(0, '#8b93a8')
+	sky.addColorStop(0.24, '#c9a9a4')
+	sky.addColorStop(0.46, '#f2b483')
+	sky.addColorStop(0.68, '#ffdf9f')
 	ctx.fillStyle = sky
 	ctx.fillRect(0, 0, W, H)
-	for (let i = 0; i < 150; i++) {
-		const y = r() ** 1.6 * H * 0.55
-		ctx.globalAlpha = 0.25 + r() * 0.7
-		ctx.fillStyle = '#fff8e2'
+	// 云带
+	for (let i = 0; i < 9; i++) {
+		ctx.globalAlpha = 0.16 + r() * 0.16
+		ctx.fillStyle = r() < 0.5 ? '#ffe7c4' : '#e7a98c'
 		ctx.beginPath()
-		ctx.arc(r() * W, y, 0.8 + r() * 1.8, 0, Math.PI * 2)
+		ctx.ellipse(r() * W, H * (0.1 + r() * 0.34), 130 + r() * 190, 5 + r() * 9, 0, 0, Math.PI * 2)
 		ctx.fill()
 	}
 	ctx.globalAlpha = 1
-	glow(ctx, W * 0.23, H * 0.24, 210, '#f7ecca', 0.6)
-	ctx.fillStyle = '#fdf6df'
+	glow(ctx, W * 0.42, H * 0.5, 330, '#ffe2a0', 0.95)
+	ctx.fillStyle = '#fff6da'
 	ctx.beginPath()
-	ctx.arc(W * 0.23, H * 0.24, 52, 0, Math.PI * 2)
+	ctx.arc(W * 0.42, H * 0.5, 44, 0, Math.PI * 2)
 	ctx.fill()
-	ctx.globalAlpha = 0.12
-	ctx.fillStyle = '#b79e6a'
-	for (const [x, y, s] of [[-14, -12, 13], [16, 8, 9], [-6, 22, 7], [22, -20, 5]]) {
-		ctx.beginPath()
-		ctx.arc(W * 0.23 + x, H * 0.24 + y, s, 0, Math.PI * 2)
-		ctx.fill()
-	}
-	ctx.globalAlpha = 1
 
 	const ridge = (y, amp, freq, phase, fill) => {
 		ctx.fillStyle = fill
@@ -153,20 +170,20 @@ function village(ctx, W, H) {
 		ctx.lineTo(W, H)
 		ctx.fill()
 	}
-	ridge(0.56, 40, 190, 0.6, '#7fa39b')
-	ridge(0.63, 30, 150, 2.4, '#a9c2b6')
-	for (let x = -10; x < W; x += 20 + r() * 22) conifer(ctx, r, x, H * 0.7 + r() * 14, 60 + r() * 70, r() < 0.5 ? '#31594c' : '#3d6858', 0.3)
+	ridge(0.57, 38, 190, 0.6, '#c99f97')
+	ridge(0.63, 28, 150, 2.4, '#e0bda9')
+	for (let x = -10; x < W; x += 34 + r() * 44) drawLimbs(ctx, r, grow(r, x, H * 0.72, -Math.PI / 2, scaled(0.42 + r() * 0.34)), { dark: '#a37a66', light: null, min: 0.8 })
 	const field = ctx.createLinearGradient(0, H * 0.62, 0, H)
-	field.addColorStop(0, '#f9ecd6')
-	field.addColorStop(0.35, '#eef2ee')
-	field.addColorStop(1, '#c9dbd6')
+	field.addColorStop(0, '#ffeccd')
+	field.addColorStop(0.35, '#faeee0')
+	field.addColorStop(1, '#d6dbe3')
 	ridge(0.72, 16, 240, 1.2, field)
 
 	const cabin = (x, y, s, wall, dark) => {
 		ctx.save()
 		ctx.translate(x, y)
 		ctx.scale(s, s)
-		ctx.fillStyle = '#20483a22'
+		ctx.fillStyle = '#6b4a3526'
 		ctx.beginPath()
 		ctx.ellipse(6, 2, 92, 10, 0, 0, Math.PI * 2)
 		ctx.fill()
@@ -218,14 +235,9 @@ function village(ctx, W, H) {
 		ctx.beginPath()
 		ctx.roundRect(-11, -42, 22, 44, [11, 11, 0, 0])
 		ctx.fill()
-		ctx.strokeStyle = '#2f7355'
-		ctx.lineWidth = 4.5
+		ctx.fillStyle = '#f0c674'
 		ctx.beginPath()
-		ctx.arc(0, -26, 6.5, 0, Math.PI * 2)
-		ctx.stroke()
-		ctx.fillStyle = '#c42a36'
-		ctx.beginPath()
-		ctx.arc(0, -19, 2.6, 0, Math.PI * 2)
+		ctx.arc(6, -19, 1.9, 0, Math.PI * 2)
 		ctx.fill()
 		ctx.restore()
 		// 炊烟
@@ -238,189 +250,212 @@ function village(ctx, W, H) {
 		}
 		ctx.globalAlpha = 1
 	}
-	cabin(W * 0.45, H * 0.77, 0.72, '#8a3b32', '#6e2b25')
-	cabin(W * 0.83, H * 0.79, 0.86, '#7a5038', '#5f3c29')
-	cabin(W * 0.635, H * 0.86, 1.3, '#a5303a', '#84212b')
+	cabin(W * 0.5, H * 0.77, 0.72, '#8a5a3f', '#6d452f')
+	cabin(W * 0.86, H * 0.79, 0.86, '#7a5038', '#5f3c29')
+	cabin(W * 0.68, H * 0.86, 1.3, '#9c5a34', '#7b4526')
 
-	// 近景雪坡、小路和村口的圣诞树
 	const near = ctx.createLinearGradient(0, H * 0.82, 0, H)
-	near.addColorStop(0, '#ffffff')
-	near.addColorStop(1, '#dbe7e3')
+	near.addColorStop(0, '#fffaf1')
+	near.addColorStop(1, '#dfe2e8')
 	ridge(0.89, 14, 210, 3.6, near)
-	const big = [W * 0.29, H * 0.93]
-	conifer(ctx, r, big[0], big[1], 270, '#1d4a39', 0.72)
-	for (let i = 0; i < 26; i++) {
-		const t = 0.14 + r() * 0.78
-		const x = big[0] + (r() - 0.5) * 2 * 40 * t
-		const y = big[1] - 270 + 250 * t
-		if (i % 3) glow(ctx, x, y, 11, ['#ffd98a', '#ff9f7a'][i % 2], 0.95)
-		else {
-			ctx.fillStyle = '#c42a36'
-			ctx.beginPath()
-			ctx.arc(x, y, 4.4, 0, Math.PI * 2)
-			ctx.fill()
-		}
+	// 门前一串脚印
+	ctx.fillStyle = '#c3cad4'
+	for (let i = 0; i < 9; i++) {
+		ctx.beginPath()
+		ctx.ellipse(W * 0.675 - i * 13 + (i % 2 ? 6 : -6), H * 0.9 + i * 7.5, 4.2 + i * 0.25, 2 + i * 0.16, -0.5, 0, Math.PI * 2)
+		ctx.fill()
 	}
-	glow(ctx, big[0], big[1] - 274, 46, '#ffe3a0', 0.9)
-	star(ctx, big[0], big[1] - 274, 17)
-	conifer(ctx, r, W * 0.06, H * 1.0, 300, '#173d30', 0.65)
-	conifer(ctx, r, W * 0.14, H * 1.04, 210, '#21503f', 0.65)
-	conifer(ctx, r, W * 0.96, H * 1.03, 330, '#173d30', 0.65)
-	for (let i = 0; i < 190; i++) {
-		ctx.globalAlpha = 0.35 + r() * 0.6
+	// 村口的柿子树
+	ground(ctx, W * 0.2, H * 0.965, 150, '#8a6750')
+	const near0 = grow(
+		r,
+		W * 0.2,
+		H * 0.97,
+		-Math.PI / 2 - 0.05,
+		[
+			{ length: 210, width: 24, kids: 6, open: 1.1 },
+			{ length: 165, width: 10, kids: 4, open: 0.72 },
+			{ length: 84, width: 5, kids: 3, open: 0.7 },
+			{ length: 42, width: 2.4 }
+		],
+		{ wander: 0.16, lift: 0.02 }
+	)
+	ctx.save()
+	ctx.beginPath()
+	ctx.rect(0, 0, W, H * 0.965)
+	ctx.clip()
+	drawLimbs(ctx, r, near0, { snow: 0.8 })
+	ctx.restore()
+	mound(ctx, W * 0.2 + 2, H * 0.97, 92, 17, '#f0f0f1')
+	hang(ctx, r, near0, { size: [8, 11], gap: 30, chance: 0.6, min: 1, top: H * 0.16 })
+	for (let i = 0; i < 90; i++) {
+		ctx.globalAlpha = 0.35 + r() * 0.55
 		ctx.fillStyle = '#ffffff'
 		ctx.beginPath()
-		ctx.arc(r() * W, r() * H, 0.9 + r() ** 2 * 4, 0, Math.PI * 2)
+		ctx.arc(r() * W, r() * H, 0.9 + r() ** 2 * 3.6, 0, Math.PI * 2)
 		ctx.fill()
 	}
 	ctx.globalAlpha = 1
 }
 
-function berry(ctx, x, y, radius) {
-	const g = ctx.createRadialGradient(x - radius * 0.35, y - radius * 0.4, radius * 0.05, x, y, radius)
-	g.addColorStop(0, '#ffb3a8')
-	g.addColorStop(0.3, '#d2313c')
-	g.addColorStop(1, '#7c1019')
-	ctx.save()
-	ctx.shadowColor = '#0c261a55'
-	ctx.shadowBlur = radius * 0.7
-	ctx.shadowOffsetY = radius * 0.25
-	ctx.fillStyle = g
-	ctx.beginPath()
-	ctx.arc(x, y, radius, 0, Math.PI * 2)
-	ctx.fill()
-	ctx.restore()
-	ctx.fillStyle = '#3a0a0e'
-	ctx.beginPath()
-	ctx.arc(x + radius * 0.3, y + radius * 0.35, radius * 0.1, 0, Math.PI * 2)
-	ctx.fill()
-}
-
-function hollyLeaf(ctx, x, y, angle, length) {
-	const w = length * 0.3
-	const outline = side => {
-		const n = 4
-		for (let i = 0; i < n; i++) {
-			const at = k => Math.sin(Math.PI * Math.min(1, k)) ** 0.75 * w
-			const t0 = (i + 0.55) / n
-			const t1 = (i + 1) / n
-			ctx.quadraticCurveTo((t0 - 0.16) * length, side * at(t0 - 0.16) * 0.8, t0 * length, side * (at(t0) + w * 0.3))
-			ctx.quadraticCurveTo((t0 + 0.07) * length, side * at(t0 + 0.1) * 0.62, t1 * length, i === n - 1 ? 0 : side * at(t1) * 0.62)
-		}
+// 首页名片左上角：一枝带雪的柿子
+function branch(ctx) {
+	const r = seeded(15)
+	const arms = [
+		[40, 96, 0.34, 1],
+		[52, 70, 1.12, 0.86],
+		[70, 88, -0.12, 0.72]
+	]
+	for (const [x, y, a, k] of arms) {
+		const shape = grow(r, x, y, a, [
+			{ length: 400 * k, width: 21 * k, kids: 5, open: 0.62 },
+			{ length: 150 * k, width: 9 * k, kids: 3, open: 0.6 },
+			{ length: 66 * k, width: 4.4 * k }
+		], { wander: 0.17, lift: -0.012 })
+		drawLimbs(ctx, r, shape, { snow: 0.85 })
 	}
-	ctx.save()
-	ctx.translate(x, y)
-	ctx.rotate(angle)
-	for (const side of [-1, 1]) {
-		const g = ctx.createLinearGradient(0, 0, length * 0.4, side * w * 1.4)
-		g.addColorStop(0, side < 0 ? '#3c7d5c' : '#1c4c38')
-		g.addColorStop(1, side < 0 ? '#2a6147' : '#123526')
-		ctx.fillStyle = g
+	for (const [x, y, a, l] of [[214, 110, 0.7, 92], [150, 300, 2.1, 84], [330, 170, -0.5, 86], [96, 196, 2.7, 70]]) leaf(ctx, x, y, a, l)
+	for (const [x, y, s, cap] of [[330, 268, 48, true], [226, 236, 42, false], [150, 372, 44, true], [436, 214, 36, false]]) {
+		ctx.strokeStyle = '#4b3324'
+		ctx.lineWidth = 5
 		ctx.beginPath()
-		ctx.moveTo(0, 0)
-		outline(side)
-		ctx.lineTo(0, 0)
-		ctx.fill()
+		ctx.moveTo(x - 4, y - s * 1.5)
+		ctx.lineTo(x, y - s * 0.7)
+		ctx.stroke()
+		persimmon(ctx, x, y, s, { cap, turn: (r() - 0.5) * 0.24 })
 	}
-	ctx.strokeStyle = '#a9cdb6'
-	ctx.lineWidth = length * 0.014
-	ctx.lineCap = 'round'
-	ctx.beginPath()
-	ctx.moveTo(0, 0)
-	ctx.lineTo(length * 0.94, 0)
-	for (const k of [0.25, 0.45, 0.66]) for (const side of [-1, 1]) {
-		ctx.moveTo(k * length, 0)
-		ctx.lineTo((k + 0.13) * length, side * w * 0.62)
-	}
-	ctx.globalAlpha = 0.55
-	ctx.stroke()
-	ctx.restore()
 }
 
-// 首页名片左上角的松枝
-function sprig(ctx) {
-	const r = seeded(4)
-	ctx.translate(90, 80)
-	const opts = { size: 25, snow: 0.05, spread: 0.32, sag: 0.1 }
-	bough(ctx, r, 60, 70, 110, 420, opts)
-	bough(ctx, r, 60, 70, 470, 70, opts)
-	bough(ctx, r, 60, 60, 330, 250, { ...opts, sag: 0.02 })
-	for (const [x, y, s] of [[112, 128, 17], [146, 112, 15], [128, 158, 14], [84, 104, 14], [160, 144, 12]]) berry(ctx, x, y, s)
-}
-
-function holly(ctx) {
-	hollyLeaf(ctx, 170, 150, -2.75, 150)
-	hollyLeaf(ctx, 176, 146, -0.75, 150)
-	hollyLeaf(ctx, 172, 156, 2.2, 118)
-	hollyLeaf(ctx, 178, 154, 0.5, 134)
-	for (const [x, y, s] of [[158, 140, 21], [194, 138, 19], [176, 168, 20]]) berry(ctx, x, y, s)
-}
-
-// 头像：松枝花环，中间是字母 L
-function wreath(ctx, W, H) {
-	const r = seeded(8)
-	ctx.fillStyle = '#fbf6ea'
-	ctx.fillRect(0, 0, W, H)
-	ctx.translate(W * 0.035, H * 0.012)
-	ctx.scale(0.93, 0.93)
-	const R = 186
-	for (const [rad, turn, size] of [[R + 22, 0.62, 19], [R - 20, -0.62, 19], [R, 0.1, 21]])
-		for (let k = 0; k < 30; k++) {
-			const a = (k * Math.PI * 2) / 30
-			const x = W / 2 + Math.cos(a) * rad
-			const y = H / 2 + Math.sin(a) * rad
-			const b = a + Math.PI / 2 + turn
-			bough(ctx, r, x, y, x + Math.cos(b) * 52, y + Math.sin(b) * 52, { size, snow: 0.02, spread: 0.3, sag: 0 })
-		}
-	for (let k = 0; k < 9; k++) {
-		const a = 0.62 + (k * Math.PI * 2) / 9
-		if (Math.abs(a - Math.PI / 2) < 0.4) continue
-		for (const [da, dr, s] of [[-0.05, -9, 12], [0.06, -4, 11], [0, 12, 12]]) berry(ctx, W / 2 + Math.cos(a + da) * (R + dr), H / 2 + Math.sin(a + da) * (R + dr), s)
-	}
-	for (let k = 0; k < 16; k++) glow(ctx, W / 2 + Math.cos(k * 0.393 + 0.2) * (R + (k % 2 ? 24 : -20)), H / 2 + Math.sin(k * 0.393 + 0.2) * (R + (k % 2 ? 24 : -20)), 24, '#ffd98a', 0.95)
-	// 蝴蝶结
+// 首页名片右下角：裹着毛线杯套的热饮
+function mug(ctx, W, H) {
+	const r = seeded(6)
+	ground(ctx, 158, 268, 140, '#5b3a27', 0.14)
 	ctx.save()
-	ctx.translate(W / 2, H / 2 + R + 4)
-	const silk = ctx.createLinearGradient(0, -44, 0, 60)
-	silk.addColorStop(0, '#de4a52')
-	silk.addColorStop(1, '#8c1822')
-	ctx.fillStyle = silk
-	ctx.strokeStyle = '#6d0f18'
-	ctx.lineWidth = 2.5
-	for (const s of [-1, 1]) {
+	ctx.translate(34, 84)
+	const left = 14
+	const right = 218
+	const body = () => {
 		ctx.beginPath()
-		ctx.moveTo(0, 0)
-		ctx.lineTo(s * 46, 66)
-		ctx.lineTo(s * 28, 58)
-		ctx.lineTo(s * 14, 70)
+		ctx.moveTo(left, 18)
+		ctx.lineTo(left + 9, 158)
+		ctx.quadraticCurveTo(left + 12, 184, left + 42, 184)
+		ctx.lineTo(right - 42, 184)
+		ctx.quadraticCurveTo(right - 12, 184, right - 9, 158)
+		ctx.lineTo(right, 18)
 		ctx.closePath()
-		ctx.fill()
-		ctx.stroke()
+	}
+	// 杯把
+	ctx.lineCap = 'round'
+	for (const [w, c] of [[25, '#cdbba6'], [19, '#fbf4e8']]) {
+		ctx.strokeStyle = c
+		ctx.lineWidth = w
 		ctx.beginPath()
-		ctx.moveTo(0, 0)
-		ctx.bezierCurveTo(s * 30, -58, s * 92, -52, s * 84, -4)
-		ctx.bezierCurveTo(s * 80, 40, s * 32, 30, 0, 0)
-		ctx.fill()
+		ctx.moveTo(right - 8, 50)
+		ctx.bezierCurveTo(right + 62, 38, right + 62, 138, right - 12, 132)
 		ctx.stroke()
 	}
+	const glaze = ctx.createLinearGradient(left, 0, right, 0)
+	glaze.addColorStop(0, '#efe2cf')
+	glaze.addColorStop(0.28, '#fffaf0')
+	glaze.addColorStop(0.72, '#f6ead9')
+	glaze.addColorStop(1, '#cfbca5')
+	ctx.fillStyle = glaze
+	body()
+	ctx.fill()
+	// 杯套
+	ctx.save()
+	body()
+	ctx.clip()
+	ctx.fillStyle = '#93361a'
+	ctx.fillRect(0, 56, 240, 92)
+	const w = 17
+	const h = 13
+	for (let row = -1; row < 7; row++)
+		for (let col = 0; col < 14; col++) {
+			const band = row === 2 || row === 3 ? (col + row) % 2 === 0 : false
+			stitch(ctx, col * w - 2, 58 + row * h, w, h, band ? '#ffe9c7' : row === 0 || row === 5 ? '#e0a248' : '#cf5c2a', band ? '#d9b98a' : row === 0 || row === 5 ? '#a8701f' : '#93361a')
+		}
+	const round = ctx.createLinearGradient(left, 0, right, 0)
+	round.addColorStop(0, '#4a2f1c4d')
+	round.addColorStop(0.25, '#4a2f1c00')
+	round.addColorStop(0.7, '#4a2f1c00')
+	round.addColorStop(1, '#4a2f1c66')
+	ctx.fillStyle = round
+	ctx.fillRect(0, 0, 240, 190)
+	ctx.restore()
+	// 杯口和可可
+	ctx.fillStyle = '#fffaf0'
+	ctx.strokeStyle = '#d8c6b0'
+	ctx.lineWidth = 2
 	ctx.beginPath()
-	ctx.roundRect(-15, -16, 30, 34, 9)
+	ctx.ellipse((left + right) / 2, 18, (right - left) / 2, 21, 0, 0, Math.PI * 2)
 	ctx.fill()
 	ctx.stroke()
+	const cocoa = ctx.createLinearGradient(0, 4, 0, 36)
+	cocoa.addColorStop(0, '#5f3a24')
+	cocoa.addColorStop(1, '#8d5c3c')
+	ctx.fillStyle = cocoa
+	ctx.beginPath()
+	ctx.ellipse((left + right) / 2, 20, (right - left) / 2 - 11, 15, 0, 0, Math.PI * 2)
+	ctx.fill()
+	for (const [x, y, a] of [[86, 19, 0.2], [118, 24, -0.3], [142, 15, 0.5]]) {
+		ctx.save()
+		ctx.translate(x, y)
+		ctx.rotate(a)
+		ctx.fillStyle = '#e2d2bf'
+		ctx.beginPath()
+		ctx.roundRect(-12, -5, 24, 15, 5)
+		ctx.fill()
+		ctx.fillStyle = '#fffaf2'
+		ctx.beginPath()
+		ctx.roundRect(-12, -8, 24, 13, 5)
+		ctx.fill()
+		ctx.restore()
+	}
 	ctx.restore()
-	ctx.fillStyle = '#b3242f'
-	ctx.font = "700 214px Georgia, 'Times New Roman', serif"
-	ctx.textAlign = 'center'
-	ctx.textBaseline = 'middle'
-	ctx.fillText('L', W / 2 + 2, H / 2 + 2)
+	r()
+}
+
+// 头像：一块平针织片，中间是字母 L
+const GLYPH = ['111111.......', '..11.........', '..11.........', '..11.........', '..11.........', '..11.........', '..11.........', '..11.........', '..11.........', '..11.......1.', '..11......11.', '..11.....111.', '111111111111.']
+function knit(ctx, W, H) {
+	const cols = 24
+	const w = W / cols
+	const h = w * 0.82
+	const rows = Math.ceil(H / h) + 1
+	const ink = { ground: ['#c9562a', '#8f3718'], cream: ['#fff1da', '#d2a67c'], honey: ['#eeb55c', '#b0701f'] }
+	ctx.fillStyle = ink.ground[1]
+	ctx.fillRect(0, 0, W, H)
+	const top = Math.round((rows - GLYPH.length) / 2) - 1
+	const left = Math.round((cols - 12) / 2)
+	const border = row => {
+		const k = row < top ? top - 3 - row : row - (top + GLYPH.length + 2)
+		return k
+	}
+	for (let row = -1; row < rows; row++)
+		for (let col = 0; col < cols; col++) {
+			let kind = 'ground'
+			if (GLYPH[row - top]?.[col - left] === '1') kind = 'cream'
+			const k = border(row)
+			if (k === 0 && col % 2 === 0) kind = 'honey'
+			if (k === 2 && col % 4 < 2) kind = 'cream'
+			if (k === 3 && col % 4 >= 2) kind = 'cream'
+			stitch(ctx, col * w, row * h, w, h, ...ink[kind])
+		}
+	const light = ctx.createRadialGradient(W * 0.36, H * 0.3, W * 0.1, W * 0.5, H * 0.5, W * 0.72)
+	light.addColorStop(0, '#fff2d626')
+	light.addColorStop(0.6, '#4a2f1c00')
+	light.addColorStop(1, '#4a1f0a59')
+	ctx.fillStyle = light
+	ctx.fillRect(0, 0, W, H)
 }
 
 export const scenes = {
 	tree: { width: 1200, height: 1800, paint: tree },
-	forest: { width: 2400, height: 760, paint: forest },
+	hills: { width: 2400, height: 760, paint: hills },
 	village: { width: 1080, height: 600, paint: village },
-	sprig: { width: 640, height: 580, paint: sprig },
-	holly: { width: 340, height: 300, paint: holly },
-	wreath: { width: 512, height: 512, paint: wreath },
+	branch: { width: 640, height: 580, paint: branch },
+	mug: { width: 340, height: 300, paint: mug },
+	knit: { width: 512, height: 512, paint: knit },
 	...games
 }

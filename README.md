@@ -14,9 +14,9 @@
 | 游戏经历 | `src/app/games/list.json`，`hours` 留空表示没有时长记录；`cover` 是 Steam 官方宣传图的地址，打不开时显示 `fallback` 插画 |
 | 个人简介 | `src/app/about/about.json` |
 
-主题由 `themeId` 决定，现在用的是圣诞主题 `christmas`，还可以换成 `glass-sky`、`glass-spring`、`lotus-moonlight`、`monochrome-grid`。
+主题由 `themeId` 决定，现在用的是暖冬主题 `warm-winter`，还可以换成 `glass-sky`、`glass-spring`、`lotus-moonlight`、`monochrome-grid`。
 
-圣诞主题的树、雪林、小镇、花环和游戏插画都由 `scripts/art/` 里的代码画出，用浏览器打开 `render.html?scene=<场景名>` 就能重画。
+暖冬主题的柿子树、雪坡、小村、热饮、针织头像和游戏插画都由 `scripts/art/` 里的代码画出，用浏览器打开 `render.html?scene=<场景名>` 就能重画。
 
 ## 本地运行
 

@@ -2,21 +2,21 @@
 
 import { useEffect, useRef } from 'react'
 
-export default function ChristmasLandscape() {
+export default function WarmWinterLandscape() {
 	return (
-		<div aria-hidden='true' className='christmas-landscape pointer-events-none fixed inset-0 z-0 overflow-hidden'>
-			<div className='christmas-forest' />
-			<div className='christmas-tree' data-side='left' />
-			<div className='christmas-tree' data-side='right' />
+		<div aria-hidden='true' className='warm-winter-landscape pointer-events-none fixed inset-0 z-0 overflow-hidden'>
+			<div className='winter-sun' />
+			<div className='winter-hills' />
+			<div className='winter-tree' data-side='left' />
+			<div className='winter-tree' data-side='right' />
 			<Snow />
-			<div className='christmas-lights' />
 		</div>
 	)
 }
 
 type Flake = { x: number; y: number; r: number; speed: number; drift: number; phase: number }
 
-// 飘雪。数量随屏幕大小变化，限制在每秒约 30 帧；切到后台或系统要求减少动效时停下。
+// 细雪。数量随屏幕大小变化，限制在每秒约 30 帧；切到后台或系统要求减少动效时停下。
 function Snow() {
 	const ref = useRef<HTMLCanvasElement>(null)
 
@@ -32,14 +32,14 @@ function Snow() {
 		function resize() {
 			canvas!.width = window.innerWidth
 			canvas!.height = window.innerHeight
-			const count = Math.min(110, Math.round((window.innerWidth * window.innerHeight) / 11000))
+			const count = Math.min(70, Math.round((window.innerWidth * window.innerHeight) / 17000))
 			flakes = Array.from({ length: count }, () => {
 				const near = Math.random() ** 2.2
 				return {
 					x: Math.random() * window.innerWidth,
 					y: Math.random() * window.innerHeight,
 					r: 1.1 + near * 3,
-					speed: 16 + near * 34,
+					speed: 11 + near * 22,
 					drift: 5 + Math.random() * 12,
 					phase: Math.random() * Math.PI * 2
 				}
@@ -63,7 +63,7 @@ function Snow() {
 				const x = flake.x + Math.sin(now / 1900 + flake.phase) * flake.drift
 				ctx!.beginPath()
 				ctx!.arc(x, flake.y, flake.r + 0.7, 0, Math.PI * 2)
-				ctx!.fillStyle = '#7f9c9033'
+				ctx!.fillStyle = '#b08a6a33'
 				ctx!.fill()
 				ctx!.beginPath()
 				ctx!.arc(x, flake.y, flake.r, 0, Math.PI * 2)
@@ -88,5 +88,5 @@ function Snow() {
 		}
 	}, [])
 
-	return <canvas ref={ref} className='christmas-snow' />
+	return <canvas ref={ref} className='winter-snow' />
 }

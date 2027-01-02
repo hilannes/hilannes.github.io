@@ -1,15 +1,15 @@
 /* 首页的卡片和导航同在一个 main 下 */
-html[data-theme='christmas'] main:has(> .home-cards) {
-	--ribbon: linear-gradient(90deg, #c8994a, #e7cf94 14%, #2f6b5055 40%, transparent);
+html[data-theme='warm-winter'] main:has(> .home-cards) {
+	--ribbon: linear-gradient(90deg, #d79a3c, #efcf97 18%, #c9a48255 46%, transparent);
 	--book-face: Georgia, 'Songti SC', 'Noto Serif CJK SC', SimSun, serif;
 
 	.card {
-		--paper: linear-gradient(135deg, #fffefaf2, #f7f3e8e0);
-		border-color: #1f4a3829;
+		--paper: linear-gradient(135deg, #fffefafa, #fbf5eaf7);
+		border-color: #5a3b2829;
 		background: var(--paper-grain), var(--paper);
 		box-shadow:
 			inset 0 1px #ffffff,
-			0 8px 22px -10px #1637294d !important;
+			0 8px 22px -10px #4a2f1c4d !important;
 		transition:
 			border-color 0.24s,
 			box-shadow 0.24s;
@@ -29,7 +29,7 @@ html[data-theme='christmas'] main:has(> .home-cards) {
 		pointer-events: none;
 		background: url('/images/theme/snow-cap.svg') 0 0 / 240px 18px repeat-x;
 		mask-image: linear-gradient(90deg, transparent, #000 14px calc(100% - 14px), transparent);
-		filter: drop-shadow(0 1.5px 1px #1f4a3829);
+		filter: drop-shadow(0 1.5px 1px #5a3b2829);
 	}
 	.card.home-share::after {
 		background-position-x: -90px;
@@ -74,7 +74,7 @@ html[data-theme='christmas'] main:has(> .home-cards) {
 			gap: 12px;
 			font: 600 15px/1.4 var(--book-face);
 			letter-spacing: 0.1em;
-			color: var(--fir);
+			color: var(--cocoa);
 			&::after {
 				content: '';
 				flex: 1;
@@ -97,7 +97,7 @@ html[data-theme='christmas'] main:has(> .home-cards) {
 		}
 	}
 
-	/* 今天是一颗红彩球，25 日挂一颗金星 */
+	/* 今天是一颗柿子 */
 	.home-calendar ul {
 		font-family: var(--book-face);
 		font-variant-numeric: tabular-nums;
@@ -110,48 +110,36 @@ html[data-theme='christmas'] main:has(> .home-cards) {
 		background: none;
 		color: #fffdf8;
 		font-weight: 700;
+		text-shadow: 0 1px 2px #7a2c0c;
 		isolation: isolate;
 		&::before {
 			content: '';
 			position: absolute;
 			z-index: -1;
-			width: 29px;
-			height: 29px;
-			border-radius: 50%;
-			background: radial-gradient(circle at 34% 28%, #ee8b86, #c42a36 42%, #7c1019);
-			box-shadow: 0 3px 6px -1px #7c101966;
+			width: 31px;
+			height: 28px;
+			border-radius: 46% 46% 50% 50% / 44% 44% 56% 56%;
+			background: radial-gradient(circle at 32% 26%, #ffb05c, #dc6421 46%, #a03d12);
+			box-shadow: 0 3px 6px -1px #8c351466;
 		}
 		&::after {
 			content: '';
 			position: absolute;
 			z-index: -1;
-			top: calc(50% - 18.5px);
-			width: 8px;
-			height: 5px;
-			border-radius: 2px 2px 0 0;
-			background: var(--gold);
-		}
-	}
-	.home-calendar [data-christmas] {
-		color: var(--berry);
-		font-weight: 700;
-		&:not([aria-current])::after {
-			content: '';
-			position: absolute;
-			top: calc(50% - 17px);
-			right: calc(50% - 19px);
-			width: 12px;
-			height: 12px;
-			background: url('/images/theme/star.svg') center / contain no-repeat;
+			top: calc(50% - 18px);
+			width: 15px;
+			height: 7px;
+			background: #6d6236;
+			clip-path: polygon(50% 0, 60% 42%, 100% 34%, 72% 74%, 84% 100%, 50% 84%, 16% 100%, 28% 74%, 0 34%, 40% 42%);
 		}
 	}
 
 	.card.home-clock {
-		--paper: linear-gradient(125deg, #2a624a, #17392b);
-		border-color: #1737294d;
+		--paper: linear-gradient(125deg, #74503a, #472c1c);
+		border-color: #4a2f1c4d;
 		padding: 0;
 		& svg {
-			filter: drop-shadow(0 3px 5px #0a1f1666);
+			filter: drop-shadow(0 3px 5px #2e1b0f66);
 		}
 		& .card-rounded {
 			background: none;
@@ -175,22 +163,22 @@ html[data-theme='christmas'] main:has(> .home-cards) {
 			margin-top: 7px;
 			font: 12px/1.4 var(--font-sans);
 			letter-spacing: 0.02em;
-			color: #f0d99a;
+			color: #f9d9a0;
 		}
 	}
 
 	.home-social :is(a, button) {
 		color: #fffdf8;
-		border: 1px solid var(--berry-deep);
-		background: var(--berry);
+		border: 1px solid var(--persimmon-deep);
+		background: var(--persimmon);
 		border-radius: 10px;
-		box-shadow: 0 6px 14px -8px #7c1019 !important;
+		box-shadow: 0 6px 14px -8px #8c3514 !important;
 	}
 	.home-github path {
 		fill: currentColor;
 	}
 	.nav-hover-pill {
-		background: #1f4a3814 !important;
+		background: #5a3b2814 !important;
 		border-color: transparent !important;
 	}
 	@media (prefers-reduced-motion: no-preference) {
@@ -202,7 +190,7 @@ html[data-theme='christmas'] main:has(> .home-cards) {
 		transform: scaleX(1);
 	}
 	.card.squircle:not(.home-filing, .home-profile, .home-art):is(:hover, :focus-within) {
-		border-color: #b3242f59;
+		border-color: #bd4a2059;
 	}
 
 	@media (max-width: 1159px) {

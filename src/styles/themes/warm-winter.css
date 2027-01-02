@@ -1,0 +1,260 @@
+/* 暖冬主题：米白信纸、可可棕、柿子橙、焦糖和蜜色，蓝色只用在雪影和图表里。 */
+html[data-theme='warm-winter'] {
+	--cocoa: #5a3b28;
+	--caramel: #a8703a;
+	--persimmon: #bd4a20;
+	--persimmon-deep: #93361a;
+	--honey: #d79a3c;
+	--paper-grain: url('/images/theme/paper-grain.svg');
+}
+
+/* 背景由远到近：暖阳、雪坡、柿子树、细雪 */
+.warm-winter-landscape {
+	background: linear-gradient(180deg, #ecdcd3 0%, #f6e4cf 30%, #fbf0df 62%, #fdf8ef 100%);
+}
+
+.winter-sun {
+	position: absolute;
+	top: -24vmin;
+	left: -14vmin;
+	width: 104vmin;
+	aspect-ratio: 1;
+	border-radius: 50%;
+	background: radial-gradient(closest-side, #fffdf6 0 6%, #fff6dff2 13%, #ffeabccc 24%, #ffdd9c80 42%, #ffd69040 64%, #ffd69000);
+}
+
+.winter-hills {
+	position: absolute;
+	inset-inline: 0;
+	bottom: 0;
+	height: clamp(320px, 58vh, 620px);
+	background: url('/images/theme/hills.webp') center bottom / cover no-repeat;
+}
+
+.winter-tree {
+	position: absolute;
+	bottom: -1.5vh;
+	aspect-ratio: 2 / 3;
+	background: url('/images/theme/persimmon-tree.webp') center / contain no-repeat;
+}
+
+.winter-tree[data-side='right'] {
+	right: calc(-13vh - 2vw);
+	height: 94vh;
+}
+
+.winter-tree[data-side='left'] {
+	left: calc(-17vh - 1vw);
+	height: 58vh;
+	transform: scaleX(-1);
+	opacity: 0.9;
+}
+
+.winter-snow {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.winter-sun {
+		animation: winter-bask 9s ease-in-out infinite alternate;
+	}
+}
+
+@keyframes winter-bask {
+	from {
+		opacity: 0.82;
+	}
+	to {
+		opacity: 1;
+		scale: 1.04;
+	}
+}
+
+/* 窄屏上正文会盖住两侧，树缩到右下角当点缀 */
+@media (max-width: 1024px) {
+	.winter-tree[data-side='left'] {
+		display: none;
+	}
+	.winter-tree[data-side='right'] {
+		right: -15vh;
+		height: 62vh;
+		opacity: 0.85;
+	}
+}
+
+html[data-theme='warm-winter'] main :is(h1, h2, .article-title) {
+	font-family: 'Songti SC', 'STSong', 'Noto Serif CJK SC', SimSun, serif;
+	letter-spacing: 0.05em;
+}
+
+html[data-theme='warm-winter'] ::selection {
+	background: #f7dcbb;
+	color: #4a2a14;
+}
+
+/* 文章标题下的雪花 */
+html[data-theme='warm-winter'] .article-title::after {
+	content: '';
+	display: block;
+	width: 148px;
+	height: 16px;
+	margin: 16px auto 0;
+	background:
+		url('/images/theme/snowflake.svg') center / 16px 16px no-repeat,
+		linear-gradient(90deg, transparent, var(--honey) 40%, transparent 40% 60%, var(--honey) 60%, transparent) center / 100% 1px no-repeat;
+}
+
+html[data-theme='warm-winter'] .prose blockquote {
+	border-inline-start: 2px solid var(--persimmon);
+	background: #d79a3c1a;
+	padding: 0.5em 1em;
+}
+
+html[data-theme='warm-winter'] .card {
+	--radius: 16px;
+	border-radius: var(--radius) !important;
+	border: 1px solid #5a3b2826;
+	background: var(--paper-grain), var(--color-card);
+	backdrop-filter: none;
+	box-shadow:
+		0 6px 20px -4px #4a2f1c20,
+		inset 0 1px #ffffff !important;
+	transition:
+		border-color 0.25s ease,
+		background-color 0.25s ease;
+}
+
+html[data-theme='warm-winter'] .card.squircle {
+	corner-shape: initial;
+}
+
+html[data-theme='warm-winter'] .card.static {
+	position: relative !important;
+}
+
+html[data-theme='warm-winter'] .card.bg-article {
+	background: var(--color-article);
+}
+
+/* 卡片顶边的毛线签：橙、蜜、雾蓝三段 */
+html[data-theme='warm-winter'] .card:not(.home-nav)::before {
+	content: '';
+	position: absolute;
+	top: -1px;
+	left: 26px;
+	width: 58px;
+	height: 3px;
+	border-radius: 0 0 3px 3px;
+	pointer-events: none;
+	background: linear-gradient(90deg, var(--persimmon) 0 46%, var(--honey) 46% 58%, var(--caramel) 58%);
+}
+
+html[data-theme='warm-winter'] .card:not(article):not(.bg-article):hover {
+	border-color: #bd4a2059;
+}
+
+/* 直接落在风景上的小标题，垫一张纸签 */
+html[data-theme='warm-winter'] .section-title {
+	width: fit-content;
+	padding: 5px 16px 6px 14px;
+	border-left: 3px solid var(--persimmon);
+	border-radius: 4px 10px 10px 4px;
+	background: #fffdf8eb;
+	box-shadow: 0 3px 10px -4px #4a2f1c3b;
+}
+
+html[data-theme='warm-winter'] .section-note {
+	width: fit-content;
+	padding: 4px 12px;
+	border-radius: 8px;
+	background: #fffdf8d9;
+}
+
+/* 筛选按钮 */
+html[data-theme='warm-winter'] .filter-pill {
+	border-radius: 9999px !important;
+	background-color: #fffdf8d9;
+	border-color: #5a3b2833;
+	color: var(--color-secondary);
+}
+
+html[data-theme='warm-winter'] .filter-pill:hover {
+	border-color: #5a3b2880;
+	color: var(--cocoa);
+}
+
+html[data-theme='warm-winter'] .filter-pill-active {
+	background-color: var(--persimmon) !important;
+	border-color: var(--persimmon) !important;
+	color: #fffdf8 !important;
+}
+
+html[data-theme='warm-winter'] .brand-btn {
+	border-radius: 9px;
+	background: var(--persimmon);
+	color: #fffdf8;
+	border: 1px solid var(--persimmon);
+	box-shadow: none;
+}
+
+html[data-theme='warm-winter'] .brand-btn:hover {
+	background: var(--persimmon-deep);
+	border-color: var(--persimmon-deep);
+}
+
+html[data-theme='warm-winter'] .nav-card-avatar {
+	background: #fbf6ea;
+	border: 1px solid #5a3b2833;
+	box-shadow: none !important;
+}
+
+html[data-theme='warm-winter'] .nav-hover-pill {
+	border-radius: 11px !important;
+	background: #bd4a2014 !important;
+	border: 1px solid #bd4a2033 !important;
+}
+
+/* 原生滚动条由右侧的毛线条代替 */
+html[data-theme='warm-winter'],
+html[data-theme='warm-winter'] * {
+	scrollbar-width: none;
+}
+
+html[data-theme='warm-winter']::-webkit-scrollbar,
+html[data-theme='warm-winter'] *::-webkit-scrollbar {
+	display: none;
+}
+
+/* 文章阅读聚焦：离视线远的段落略微变淡 */
+html[data-theme='warm-winter'] .prose[data-reading-focus='true'] > * {
+	transition: opacity 620ms cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+html[data-theme='warm-winter'] .prose[data-reading-focus='true'] > *[data-focus='active'] {
+	opacity: 1;
+}
+
+html[data-theme='warm-winter'] .prose[data-reading-focus='true'] > *[data-focus='near'] {
+	opacity: 0.78;
+}
+
+html[data-theme='warm-winter'] .prose[data-reading-focus='true'] > *[data-focus='far'] {
+	opacity: 0.48;
+}
+
+html[data-theme='warm-winter'] .prose[data-reading-focus='true'] > :is(pre, figure, table, .code-block-wrapper)[data-focus='far'] {
+	opacity: 0.62;
+}
+
+html[data-theme='warm-winter'] .prose[data-reading-focus='true'] > *[data-focus]:focus-within {
+	opacity: 1 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html[data-theme='warm-winter'] .prose[data-reading-focus='true'] > * {
+		transition: none;
+	}
+}

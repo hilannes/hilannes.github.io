@@ -1,4 +1,4 @@
-export type ThemeId = 'glass-sky' | 'glass-spring' | 'lotus-moonlight' | 'monochrome-grid' | 'christmas'
+export type ThemeId = 'glass-sky' | 'glass-spring' | 'lotus-moonlight' | 'monochrome-grid' | 'warm-winter'
 
 export interface ThemeTokens {
 	colorBrand: string
@@ -28,11 +28,11 @@ export interface ThemePreset {
 		muted: string
 		accent: string
 		accent2: string
-		style: 'lotus' | 'monochrome' | 'christmas' | 'glass-sky' | 'glass-spring'
+		style: 'lotus' | 'monochrome' | 'warm-winter' | 'glass-sky' | 'glass-spring'
 	}
 }
 
-export const DEFAULT_THEME_ID: ThemeId = 'christmas'
+export const DEFAULT_THEME_ID: ThemeId = 'warm-winter'
 
 export const THEME_PRESETS: ThemePreset[] = [
 	{
@@ -147,30 +147,30 @@ export const THEME_PRESETS: ThemePreset[] = [
 		}
 	},
 	{
-		id: 'christmas',
-		name: '圣诞',
-		subtitle: '雪林、圣诞树和灯串，松绿与蔓越莓红',
-		tag: '冬日 · 飘雪',
-		backgroundColors: ['#d3e1dc', '#f5f1e8', '#2f6b50'],
+		id: 'warm-winter',
+		name: '暖冬',
+		subtitle: '午后暖阳、雪坡和柿子树，可可棕与柿子橙',
+		tag: '冬日 · 暖阳',
+		backgroundColors: ['#f6e4cf', '#fdf8ef', '#bd4a20'],
 		tokens: {
-			colorBrand: '#b3242f',
-			colorBrandSecondary: '#2f6b50',
-			colorPrimary: '#21302a',
-			colorSecondary: '#53635c',
-			colorBg: '#eef0e9',
-			colorBorder: 'rgba(31, 74, 56, 0.18)',
-			colorCard: 'rgba(255, 253, 248, 0.94)',
+			colorBrand: '#bd4a20',
+			colorBrandSecondary: '#a8703a',
+			colorPrimary: '#33261d',
+			colorSecondary: '#6b5646',
+			colorBg: '#f8efe2',
+			colorBorder: 'rgba(90, 59, 40, 0.18)',
+			colorCard: 'rgba(255, 253, 248, 0.975)',
 			colorArticle: 'rgba(255, 253, 249, 0.98)'
 		},
 		preview: {
-			bg: '#e6ece5',
+			bg: '#f6e4cf',
 			card: '#fffdf8',
-			border: 'rgba(31, 74, 56, 0.24)',
-			text: '#21302a',
-			muted: '#53635c',
-			accent: '#b3242f',
-			accent2: '#2f6b50',
-			style: 'christmas'
+			border: 'rgba(90, 59, 40, 0.24)',
+			text: '#33261d',
+			muted: '#6b5646',
+			accent: '#bd4a20',
+			accent2: '#a8703a',
+			style: 'warm-winter'
 		}
 	}
 ]

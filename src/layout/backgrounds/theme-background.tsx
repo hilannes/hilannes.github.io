@@ -2,7 +2,7 @@
 
 import dynamic from 'next/dynamic'
 import type { ThemeId } from '@/config/themes'
-import ChristmasLandscape from './christmas-landscape'
+import WarmWinterLandscape from './warm-winter-landscape'
 
 const BlurredBubblesBackground = dynamic(() => import('./blurred-bubbles'), { ssr: false })
 const LotusMoonlight = dynamic(() => import('./lotus-moonlight'), { ssr: false })
@@ -23,8 +23,8 @@ export function ThemeBackground({ themeId, bubbleColors, regenerateKey = 0 }: Th
 		return <MonochromeGridCanvas />
 	}
 
-	if (themeId === 'christmas') {
-		return <ChristmasLandscape />
+	if (themeId === 'warm-winter') {
+		return <WarmWinterLandscape />
 	}
 
 	// glass-sky & glass-spring

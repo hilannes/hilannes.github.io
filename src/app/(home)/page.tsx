@@ -18,7 +18,7 @@ import { useLayoutEffect, useState } from 'react'
 export default function Home() {
 	const { maxHome, init } = useSize()
 	const { siteContent } = useConfigStore()
-	const [opening, setOpening] = useState(() => getActiveThemeId(siteContent) === 'christmas')
+	const [opening, setOpening] = useState(() => getActiveThemeId(siteContent) === 'warm-winter')
 
 	useLayoutEffect(() => {
 		if (!opening || !init) return
@@ -30,7 +30,7 @@ export default function Home() {
 		// 只等待本次开场的 CSS 动画，排除常驻的动效和其他页面的过渡。
 		let active = true
 		const frame = requestAnimationFrame(() => {
-			const animations = document.getAnimations().filter(a => a instanceof CSSAnimation && a.animationName.startsWith('christmas-') && a.effect?.getTiming().iterations !== Infinity)
+			const animations = document.getAnimations().filter(a => a instanceof CSSAnimation && a.animationName.startsWith('winter-') && a.effect?.getTiming().iterations !== Infinity)
 			Promise.allSettled(animations.map(a => a.finished)).then(() => {
 				if (active) setOpening(false)
 			})

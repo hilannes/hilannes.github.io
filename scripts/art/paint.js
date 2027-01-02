@@ -1,4 +1,4 @@
-// 圣诞主题的画笔。所有图都由代码画出，随机数带固定种子，重复运行结果一致。
+// 插画的画笔。所有图都由代码画出，随机数带固定种子，重复运行结果一致。
 export function seeded(seed) {
 	return () => {
 		seed = (seed + 0x6d2b79f5) | 0
@@ -8,111 +8,170 @@ export function seeded(seed) {
 	}
 }
 
-export const FIR = { deep: ['#123024', '#173a2b', '#1c4533'], mid: ['#24523c', '#2d6047', '#386d52'], tip: ['#4b8164', '#5f9477', '#7aa88c'] }
-const pick = (list, r) => list[Math.floor(r() * list.length)]
-
-// 一根小枝：细梗两侧斜着长针叶，靠上的一侧受光、落雪。
-function twig(ctx, r, x, y, angle, length, size, tone, snow) {
-	const steps = Math.max(6, Math.round(length / (size * 0.17)))
-	ctx.lineCap = 'round'
-	for (let i = 0; i <= steps; i++) {
+// 一棵落了叶的树：返回所有枝条，由 drawLimbs 上色。levels 里每一级写长度、粗细和分枝数。
+export function grow(r, x, y, angle, levels, { wander = 0.16, lift = 0.02, depth = 0, out = { limbs: [], tips: [] } } = {}) {
+	const { length, width, kids = 0, open = 0.8 } = levels[depth]
+	const long = length * (0.82 + r() * 0.36)
+	const steps = Math.max(4, Math.round(long / 16))
+	const end = (levels[depth + 1]?.width ?? width * 0.3) * 1.1
+	const points = [[x, y, width, angle]]
+	let a = angle
+	for (let i = 1; i <= steps; i++) {
 		const t = i / steps
-		const px = x + Math.cos(angle) * length * t
-		const py = y + Math.sin(angle) * length * t + length * 0.06 * t * t
-		const reach = size * (1.05 - 0.45 * t) * (0.8 + r() * 0.4)
-		for (const side of [-1, 1]) {
-			const a = angle + side * (0.95 - 0.55 * t + (r() - 0.5) * 0.35)
-			const upper = Math.sin(a) < Math.sin(angle)
-			const palette = t > 0.62 ? (upper ? FIR.tip : FIR.mid) : upper ? FIR.mid : FIR.deep
-			ctx.strokeStyle = pick(tone ?? palette, r)
-			ctx.lineWidth = size * (0.09 + r() * 0.05)
-			ctx.beginPath()
-			ctx.moveTo(px, py)
-			ctx.lineTo(px + Math.cos(a) * reach, py + Math.sin(a) * reach)
-			ctx.stroke()
-			if (snow && upper && r() < snow) {
-				ctx.strokeStyle = r() < 0.5 ? '#ffffff' : '#e8f0ee'
-				ctx.lineWidth = size * (0.12 + r() * 0.1)
-				ctx.beginPath()
-				ctx.moveTo(px + Math.cos(a) * reach * 0.3, py + Math.sin(a) * reach * 0.3 - size * 0.05)
-				ctx.lineTo(px + Math.cos(a) * reach * 0.85, py + Math.sin(a) * reach * 0.85 - size * 0.05)
-				ctx.stroke()
-			}
-		}
+		a += (r() - 0.5) * wander + Math.sign(Math.cos(a)) * -lift * Math.abs(Math.cos(a))
+		x += (Math.cos(a) * long) / steps
+		y += (Math.sin(a) * long) / steps
+		points.push([x, y, width + (end - width) * t, a])
 	}
+	out.limbs.push({ points, depth })
+	if (depth === levels.length - 1) {
+		out.tips.push([x, y, a])
+		return out
+	}
+	let side = r() < 0.5 ? -1 : 1
+	for (let k = 0; k < kids; k++) {
+		const t = kids === 1 ? 1 : 0.36 + (0.64 * k) / (kids - 1)
+		const [px, py, , pa] = points[Math.min(steps, Math.round(t * steps))]
+		const turn = k === kids - 1 ? (r() - 0.5) * 0.5 : side * open * (0.7 + r() * 0.5)
+		side = -side
+		grow(r, px, py, pa + turn, levels, { wander: wander * 1.15, lift, depth: depth + 1, out })
+	}
+	return out
 }
 
-// 一条大枝：主梗带弧度，左右分出小枝，越靠梢越短。
-export function bough(ctx, r, x0, y0, x1, y1, { size = 14, snow = 0, spread = 0.34, sag = 0.08, tone } = {}) {
-	const dx = x1 - x0
-	const dy = y1 - y0
-	const length = Math.hypot(dx, dy)
-	const cx = x0 + dx * 0.5
-	const cy = y0 + dy * 0.5 - length * sag
-	const at = t => [(1 - t) ** 2 * x0 + 2 * (1 - t) * t * cx + t * t * x1, (1 - t) ** 2 * y0 + 2 * (1 - t) * t * cy + t * t * y1]
-	const heading = t => Math.atan2(2 * (1 - t) * (cy - y0) + 2 * t * (y1 - cy), 2 * (1 - t) * (cx - x0) + 2 * t * (x1 - cx))
-	ctx.strokeStyle = '#4a3526'
+export function drawLimbs(ctx, r, { limbs }, { dark = '#4b3324', light = '#8a6750', snow = 0, min = 0.6 } = {}) {
 	ctx.lineCap = 'round'
-	ctx.lineWidth = size * 0.22
-	ctx.beginPath()
-	ctx.moveTo(x0, y0)
-	ctx.quadraticCurveTo(cx, cy, x1, y1)
-	ctx.stroke()
-	const count = Math.max(4, Math.round(length / (size * 1.15)))
-	for (let i = 0; i < count; i++) {
-		const t = 0.06 + (0.9 * i) / count
-		const [px, py] = at(t)
-		for (const side of [-1, 1]) twig(ctx, r, px, py, heading(t) + side * (0.72 + r() * 0.2), length * spread * (1.05 - t) + size * 1.3, size, tone, snow)
+	ctx.lineJoin = 'round'
+	const stroke = (from, to, width, color, dx = 0, dy = 0) => {
+		ctx.strokeStyle = color
+		ctx.lineWidth = width
+		ctx.beginPath()
+		ctx.moveTo(from[0] + dx, from[1] + dy)
+		ctx.lineTo(to[0] + dx, to[1] + dy)
+		ctx.stroke()
 	}
-	twig(ctx, r, ...at(0.82), heading(0.95), length * 0.18 + size, size, tone, snow)
-	return at
+	for (const { points } of limbs) for (let i = 1; i < points.length; i++) stroke(points[i - 1], points[i], Math.max(min, points[i][2]), dark)
+	if (light)
+		for (const { points } of limbs)
+			for (let i = 1; i < points.length; i++) {
+				const w = points[i][2]
+				if (w > 5) for (let k = 0; k < 2; k++) if (r() < 0.8) stroke(points[i - 1], points[i], w * (0.08 + r() * 0.1), light, -w * (0.16 + r() * 0.2), -w * 0.08)
+			}
+	if (!snow) return
+	// 平缓的枝条托得住雪，陡的只挂一点；细枝露出枝色，免得看着断开
+	const drifts = []
+	for (const { points } of limbs)
+		for (let i = 1; i < points.length; i++) {
+			const [, , w, a] = points[i]
+			const flat = Math.abs(Math.cos(a))
+			if (flat < 0.42 || r() > snow * (0.45 + flat * 0.75) * (w < 4 ? 0.6 : 1)) continue
+			const thick = Math.min(w * 0.58, 18) * (0.92 + r() * 0.16)
+			drifts.push([points[i - 1], points[i], thick, w < 6 ? w * 0.56 : w * 0.4])
+		}
+	for (const [from, to, thick, rise] of drifts) stroke(from, to, thick, '#dde2e7', 0, -rise)
+	for (const [from, to, thick, rise] of drifts) stroke(from, to, thick * 0.84, '#ffffff', -thick * 0.05, -rise - thick * 0.16)
 }
 
-const GLASS = {
-	red: ['#f08a86', '#c42a36', '#7c1019', '#4b070e'],
-	gold: ['#fff0c0', '#d9a94f', '#98682a', '#5f3d12'],
-	pearl: ['#ffffff', '#f0e8da', '#c3b59f', '#8d7f69'],
-	green: ['#9cc7ae', '#2f7355', '#174531', '#0b281b']
-}
-
-export function bauble(ctx, x, y, radius, kind = 'red', hang = radius * 1.1) {
-	const c = GLASS[kind]
+// 柿子：扁圆的果身、四瓣果蒂，cap 为真时顶上压一小团雪。
+export function persimmon(ctx, x, y, radius, { cap = false, turn = 0, shadow = '#4a2f1c55' } = {}) {
 	ctx.save()
-	ctx.strokeStyle = '#b78b40'
-	ctx.lineWidth = Math.max(1, radius * 0.05)
-	ctx.beginPath()
-	ctx.moveTo(x, y - radius - hang)
-	ctx.lineTo(x, y - radius)
-	ctx.stroke()
-	ctx.fillStyle = '#c69a4b'
-	ctx.beginPath()
-	ctx.roundRect(x - radius * 0.24, y - radius * 1.2, radius * 0.48, radius * 0.32, radius * 0.07)
-	ctx.fill()
-	const body = ctx.createRadialGradient(x - radius * 0.38, y - radius * 0.42, radius * 0.05, x, y, radius)
-	body.addColorStop(0, c[0])
-	body.addColorStop(0.38, c[1])
-	body.addColorStop(0.82, c[2])
-	body.addColorStop(1, c[3])
-	ctx.shadowColor = '#0c261a66'
-	ctx.shadowBlur = radius * 0.6
-	ctx.shadowOffsetY = radius * 0.25
+	ctx.translate(x, y)
+	ctx.rotate(turn)
+	const body = ctx.createRadialGradient(-radius * 0.36, -radius * 0.3, radius * 0.06, 0, 0, radius * 1.12)
+	body.addColorStop(0, '#ffd08a')
+	body.addColorStop(0.3, '#f6913a')
+	body.addColorStop(0.72, '#dd6422')
+	body.addColorStop(1, '#a53f13')
+	ctx.shadowColor = shadow
+	ctx.shadowBlur = radius * 0.5
+	ctx.shadowOffsetY = radius * 0.22
 	ctx.fillStyle = body
 	ctx.beginPath()
-	ctx.arc(x, y, radius, 0, Math.PI * 2)
+	ctx.moveTo(0, -radius * 0.8)
+	ctx.bezierCurveTo(radius * 0.72, -radius * 0.98, radius * 1.16, -radius * 0.42, radius * 1.08, radius * 0.1)
+	ctx.bezierCurveTo(radius * 0.98, radius * 0.74, radius * 0.44, radius * 0.9, 0, radius * 0.88)
+	ctx.bezierCurveTo(-radius * 0.44, radius * 0.9, -radius * 0.98, radius * 0.74, -radius * 1.08, radius * 0.1)
+	ctx.bezierCurveTo(-radius * 1.16, -radius * 0.42, -radius * 0.72, -radius * 0.98, 0, -radius * 0.8)
 	ctx.fill()
 	ctx.shadowColor = 'transparent'
-	ctx.globalAlpha = 0.4
-	ctx.strokeStyle = c[0]
-	ctx.lineWidth = radius * 0.08
-	ctx.beginPath()
-	ctx.arc(x, y, radius * 0.84, 0.35, 1.5)
-	ctx.stroke()
-	ctx.globalAlpha = 0.85
+	ctx.globalAlpha = 0.7
 	ctx.fillStyle = '#ffffff'
 	ctx.beginPath()
-	ctx.ellipse(x - radius * 0.4, y - radius * 0.46, radius * 0.2, radius * 0.11, -0.7, 0, Math.PI * 2)
+	ctx.ellipse(-radius * 0.56, -radius * 0.22, radius * 0.1, radius * 0.24, 0.5, 0, Math.PI * 2)
 	ctx.fill()
+	ctx.globalAlpha = 1
+	for (const [a, l, tone] of [[2.85, 0.56, '#6d6236'], [0.3, 0.56, '#5c5230'], [2.05, 0.42, '#877a45'], [1.1, 0.42, '#796d3d']]) {
+		ctx.save()
+		ctx.translate(0, -radius * 0.78)
+		ctx.rotate(a)
+		ctx.fillStyle = tone
+		ctx.beginPath()
+		ctx.moveTo(0, 0)
+		ctx.bezierCurveTo(radius * l * 0.3, -radius * 0.24, radius * l * 0.85, -radius * 0.2, radius * l, 0)
+		ctx.bezierCurveTo(radius * l * 0.85, radius * 0.2, radius * l * 0.3, radius * 0.24, 0, 0)
+		ctx.fill()
+		ctx.restore()
+	}
+	if (cap) {
+		ctx.fillStyle = '#dfe3e6'
+		ctx.beginPath()
+		ctx.ellipse(radius * 0.02, -radius * 0.84, radius * 0.62, radius * 0.26, 0, 0, Math.PI * 2)
+		ctx.fill()
+		ctx.fillStyle = '#ffffff'
+		ctx.beginPath()
+		ctx.ellipse(-radius * 0.02, -radius * 0.92, radius * 0.6, radius * 0.25, -0.04, 0, Math.PI * 2)
+		ctx.fill()
+	}
 	ctx.restore()
+}
+
+// 经霜的柿叶
+export function leaf(ctx, x, y, angle, length, [from, to] = ['#d98a35', '#a5491d']) {
+	ctx.save()
+	ctx.translate(x, y)
+	ctx.rotate(angle)
+	const w = length * 0.34
+	for (const side of [-1, 1]) {
+		const g = ctx.createLinearGradient(0, 0, length, side * w)
+		g.addColorStop(0, side < 0 ? from : to)
+		g.addColorStop(1, to)
+		ctx.fillStyle = g
+		ctx.beginPath()
+		ctx.moveTo(0, 0)
+		ctx.bezierCurveTo(length * 0.22, side * w * 1.2, length * 0.66, side * w * 1.15, length, 0)
+		ctx.closePath()
+		ctx.fill()
+	}
+	ctx.globalAlpha = 0.5
+	ctx.strokeStyle = '#ffe2b4'
+	ctx.lineWidth = length * 0.016
+	ctx.beginPath()
+	ctx.moveTo(0, 0)
+	ctx.lineTo(length * 0.95, 0)
+	for (const k of [0.25, 0.45, 0.65]) for (const side of [-1, 1]) {
+		ctx.moveTo(k * length, 0)
+		ctx.lineTo((k + 0.15) * length, side * w * 0.6)
+	}
+	ctx.stroke()
+	ctx.restore()
+}
+
+// 一针平针：两瓣斜叶拼成 V 字。
+export function stitch(ctx, x, y, w, h, color, shade) {
+	for (const side of [-1, 1]) {
+		ctx.save()
+		ctx.translate(x + w / 2 + (side * w) / 4, y + h * 0.55)
+		ctx.rotate(side * -0.5)
+		ctx.fillStyle = shade
+		ctx.beginPath()
+		ctx.ellipse(0, h * 0.07, w * 0.25, h * 0.72, 0, 0, Math.PI * 2)
+		ctx.fill()
+		ctx.fillStyle = color
+		ctx.beginPath()
+		ctx.ellipse(-w * 0.015, 0, w * 0.215, h * 0.66, 0, 0, Math.PI * 2)
+		ctx.fill()
+		ctx.restore()
+	}
 }
 
 export function glow(ctx, x, y, radius, color = '#ffd98a', alpha = 0.9) {
@@ -127,27 +186,6 @@ export function glow(ctx, x, y, radius, color = '#ffd98a', alpha = 0.9) {
 	ctx.beginPath()
 	ctx.arc(x, y, radius, 0, Math.PI * 2)
 	ctx.fill()
-	ctx.restore()
-}
-
-export function star(ctx, x, y, radius, points = 5, inner = 0.46, turn = 0) {
-	ctx.save()
-	ctx.translate(x, y)
-	ctx.rotate(turn)
-	for (let i = 0; i < points; i++) {
-		const a = -Math.PI / 2 + (i * 2 * Math.PI) / points
-		const tip = [Math.cos(a) * radius, Math.sin(a) * radius]
-		for (const side of [-1, 1]) {
-			const b = a + (side * Math.PI) / points
-			ctx.fillStyle = side < 0 ? '#f3d58b' : '#c08f3e'
-			ctx.beginPath()
-			ctx.moveTo(0, 0)
-			ctx.lineTo(...tip)
-			ctx.lineTo(Math.cos(b) * radius * inner, Math.sin(b) * radius * inner)
-			ctx.closePath()
-			ctx.fill()
-		}
-	}
 	ctx.restore()
 }
 

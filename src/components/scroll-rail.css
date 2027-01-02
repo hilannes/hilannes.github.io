@@ -1,4 +1,4 @@
-/* 滚动进度：一根糖果手杖，滑块是金色彩球 */
+/* 滚动进度：一根毛线条，滑块是一颗小柿子 */
 .scroll-rail {
 	position: fixed;
 	right: 14px;
@@ -33,7 +33,7 @@
 }
 
 .scroll-rail__track:focus-visible .scroll-rail__stem {
-	box-shadow: 0 0 0 3px #b3242f38;
+	box-shadow: 0 0 0 3px #bd4a2038;
 }
 
 .scroll-rail__stem {
@@ -44,14 +44,14 @@
 	border-radius: 9999px;
 	background: #fffdf8;
 	box-shadow:
-		0 0 0 1px #1f4a3833,
-		0 2px 6px #16372926;
+		0 0 0 1px #5a3b2833,
+		0 2px 6px #4a2f1c26;
 }
 
 .scroll-rail__fill {
 	position: absolute;
 	inset: 0 0 auto 0;
-	background: repeating-linear-gradient(135deg, #c42a36 0 5px, #fffdf8 5px 10px);
+	background: repeating-linear-gradient(180deg, #e0a248 0 3px, #cf8a34 3px 6px);
 }
 
 .scroll-rail__thumb {
@@ -60,8 +60,8 @@
 	width: 16px;
 	height: 16px;
 	border-radius: 50%;
-	background: radial-gradient(circle at 34% 28%, #fff0c0, #d9a94f 45%, #8a5d22);
-	box-shadow: 0 2px 5px #1637294d;
+	background: radial-gradient(circle at 34% 28%, #ffc680, #e0702c 45%, #a03d12);
+	box-shadow: 0 2px 5px #4a2f1c4d;
 	transform: translate(-50%, -50%);
 	pointer-events: none;
 	transition: scale 160ms ease;

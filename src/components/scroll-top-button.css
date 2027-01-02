@@ -1,29 +1,29 @@
-html[data-theme='christmas'] .festive-scroll-top {
+html[data-theme='warm-winter'] .winter-scroll-top {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
 	width: 44px;
 	height: 44px;
-	border: 1px solid #1f4a3840;
+	border: 1px solid #5a3b2840;
 	border-radius: 50%;
-	color: #b3242f;
+	color: #bd4a20;
 	background: #fffdf8;
-	box-shadow: 0 4px 12px #1637292b;
+	box-shadow: 0 4px 12px #4a2f1c2b;
 	cursor: pointer;
 	transition: border-color 180ms;
 
 	&:hover {
-		border-color: #b3242f80;
+		border-color: #bd4a2080;
 	}
 
 	&:focus-visible {
-		outline: 2px solid #b3242f;
+		outline: 2px solid #bd4a20;
 		outline-offset: 3px;
 	}
 }
 
 @media (width < 640px) {
-	.festive-scroll-top {
+	.winter-scroll-top {
 		position: fixed;
 		z-index: 50;
 		right: 20px;

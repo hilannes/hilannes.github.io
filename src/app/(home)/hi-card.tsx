@@ -20,7 +20,7 @@ function getGreeting(hour: number) {
 export default function HiCard() {
 	const center = useCenterStore()
 	const { siteContent } = useConfigStore()
-	const festive = getActiveThemeId(siteContent) === 'christmas'
+	const warmWinter = getActiveThemeId(siteContent) === 'warm-winter'
 	const greeting = getGreeting(new Date().getHours())
 	const styles = cardStyles.hiCard
 	const username = siteContent.meta.username
@@ -52,7 +52,7 @@ export default function HiCard() {
 			x={x}
 			y={y}
 			className='home-profile relative text-center max-home:static max-home:translate-0'>
-			{festive ? <Portrait>{profile}</Portrait> : profile}
+			{warmWinter ? <Portrait>{profile}</Portrait> : profile}
 		</Card>
 	)
 }
